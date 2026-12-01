@@ -83,11 +83,11 @@ const projects = [
 
 const blogs = [
   {
-    title: 'How Re-Engineering Approved Drawings Trims 15-25% Steel Tonnage',
-    slug: 'how-re-engineering-approved-drawings-trims-15-25-steel-tonnage',
+    title: 'How Re-Engineering Approved Drawings Trims 7-12% Steel Tonnage',
+    slug: 'how-re-engineering-approved-drawings-trims-7-12-steel-tonnage',
     category: 'Value Engineering',
     excerpt: 'Discover how structural optimization algorithms and IS 456/13920 re-auditing reduce unnecessary rebar congestion without compromising building safety.',
-    content: 'Value engineering in civil structures is not about cutting corners—it is about rigorous mathematical optimization per IS 456:2000 and IS 13920:2016 ductile detailing standards. Often, conventional drawing offices apply conservative safety factors repeatedly across every beam, column, and foundation node. By applying 3D finite element re-analysis in ETABS, structural engineers can identify redundant rebar congestion, streamline bar diameters, and deliver genuine 15% to 25% material savings for developers while maintaining safety factors above municipal bylaws.',
+    content: 'Value engineering in civil structures is not about cutting corners—it is about rigorous mathematical optimization per IS 456:2000 and IS 13920:2016 ductile detailing standards. Often, conventional drawing offices apply conservative safety factors repeatedly across every beam, column, and foundation node. By applying 3D finite element re-analysis in ETABS, structural engineers can identify redundant rebar congestion, streamline bar diameters, and deliver genuine 7% to 12% material savings for developers while maintaining safety factors above municipal bylaws.',
     read_time: '6 min read',
     image_url: 'assets/images/about-engineers.webp',
     status: 'published',

@@ -5600,19 +5600,35 @@ textarea:focus-visible {
 }
 .workflow-visual-img-wrap {
   position: relative;
-  height: 110px;
+  height: clamp(190px, 54vw, 240px);
   width: 100%;
   overflow: hidden;
   background: #0b1523;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (min-width: 640px) {
+  .workflow-visual-img-wrap {
+    height: 210px;
+  }
+}
+.workflow-visual-img-wrap picture {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
 }
 .workflow-visual-img-wrap img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center center;
   transition: transform 0.4s ease;
 }
 .workflow-visual-card:hover .workflow-visual-img-wrap img {
-  transform: scale(1.08);
+  transform: scale(1.03);
 }
 .workflow-step-badge {
   position: absolute;

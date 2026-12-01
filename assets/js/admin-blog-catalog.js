@@ -859,7 +859,7 @@ window.generateProceduralBlogTopic = function(existingTitlesList) {
   </div>
   <div class="faq-item">
     <div class="faq-question"><strong>Q2: How does The Skytech optimize material quantities for this project typology?</strong></div>
-    <div class="faq-answer">Through 3D finite element re-engineering, moment redistribution per IS 456, and computerized bar bending schedules (BBS), we routinely reduce structural steel and concrete quantities by 15% to 25% without compromising safety factors.</div>
+    <div class="faq-answer">Through 3D finite element re-engineering, moment redistribution per IS 456, and computerized bar bending schedules (BBS), we routinely reduce structural steel and concrete quantities by 7% to 12% without compromising safety factors.</div>
   </div>
 </div>`
           };

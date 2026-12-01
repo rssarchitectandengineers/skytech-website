@@ -121,7 +121,7 @@ function generateAIResponse(query) {
       <strong>Building Cost Reduction through Value Engineering:</strong><br>
       The Skytech specializes in optimizing approved architectural and structural drawings. By re-evaluating structural spans, rationalizing bar bending schedules (BBS), and redistributing axial column loads according to IS 456 & IS 13920, we typically achieve:
       <ul style="margin: 6px 0 6px 18px; font-size: 0.8rem;">
-        <li><strong>15% to 25% reduction</strong> in total steel tonnage.</li>
+        <li><strong>7% to 12% reduction</strong> in total steel tonnage.</li>
         <li>Substantial savings of ₹8 to ₹25 per square foot.</li>
         <li>100% preservation of structural safety and municipal compliance.</li>
       </ul>
@@ -227,7 +227,7 @@ function generateAIResponse(query) {
   // 8. General / Fallback
   return `
     Thank you for consulting <strong>The Skytech Structural Consultant</strong>!<br>
-    We deliver structural design (RCC, Steel, PEB), building cost reduction (15-25% steel savings), stability audits, retrofitting, PMC, and geotechnical solutions across India.<br><br>
+    We deliver structural design (RCC, Steel, PEB), building cost reduction (7-12% steel savings), stability audits, retrofitting, PMC, and geotechnical solutions across India.<br><br>
     How can we assist your project today?
     <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
       <button type="button" class="quick-chip" data-open-consultation style="background:#0284c7; color:#fff; text-align:center; padding: 6px 12px; font-weight:700; border-radius: 6px; border:none; cursor:pointer;">
