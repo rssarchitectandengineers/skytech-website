@@ -59,7 +59,11 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="assets/images/skytech-logo.svg">
-  <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Non-blocking Google Fonts (Fast Mobile FCP) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/style.min.css?v=20261202c">
 </head>
 <body>
 
@@ -393,7 +397,7 @@
           <div class="drawing-card-img-wrap">
             <picture>
               <source media="(min-width: 768px)" srcset="assets/images/industrial-ms-mezzanine-floor-deck-framing-jaipur-desktop.webp">
-              <img src="assets/images/industrial-ms-mezzanine-floor-deck-framing-jaipur.webp" alt="Industrial mild steel MS mezzanine floor grid and deck framing structural design in Jaipur by The Skytech" loading="lazy" width="480" height="413">
+              <img src="assets/images/industrial-ms-mezzanine-floor-deck-framing-jaipur.webp" alt="Industrial mild steel MS mezzanine floor grid and deck framing structural design in Jaipur by The Skytech" loading="eager" fetchpriority="high" decoding="sync" width="480" height="413">
             </picture>
           </div>
           <div class="drawing-card-body">
@@ -609,7 +613,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/main.min.js?v=20261202c"></script>
   <script type="module" src="assets/js/ai-assistant.js"></script>
 
 </body>

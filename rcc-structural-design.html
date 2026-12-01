@@ -59,7 +59,11 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="assets/images/skytech-logo.svg">
-  <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Non-blocking Google Fonts (Fast Mobile FCP) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/style.min.css?v=20261202c">
 </head>
 <body>
 
@@ -392,7 +396,7 @@
         
         <article class="drawing-card">
           <div class="drawing-card-img-wrap">
-            <img src="assets/images/04-rcc-frame-and-foundation-section.webp" alt="RCC Substructure & Foundation Cross-Section" loading="lazy">
+            <img src="assets/images/04-rcc-frame-and-foundation-section.webp" alt="RCC Substructure & Foundation Cross-Section" loading="eager" fetchpriority="high" decoding="sync">
           </div>
           <div class="drawing-card-body">
             <span class="drawing-card-badge">Drawing #01 • Foundation & Frame</span>
@@ -604,7 +608,7 @@
   </footer>
 
   <!-- Scripts -->
-  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/main.min.js?v=20261202c"></script>
   <script type="module" src="assets/js/ai-assistant.js"></script>
 
 </body>

@@ -82,34 +82,64 @@ export const DEFAULT_SITE_CMS_CONFIG = {
 export function applySiteCmsConfig(config) {
   if (!config) return;
 
-  // 1. Reorder & Toggle Sections on Homepage
+  // 1. Reorder & Toggle Sections on Homepage (without moving DOM nodes unnecessarily)
   const mainContent = document.querySelector('main');
   if (mainContent && Array.isArray(config.sectionOrder)) {
+    const resolvedSections = [];
     config.sectionOrder.forEach(secItem => {
       let secEl = document.getElementById(secItem.id);
       if (!secEl && secItem.id === 'hero-stats') {
         secEl = document.querySelector('.hero-stats-section');
       }
-
       if (secEl && secEl.parentElement === mainContent) {
-        // Toggle visibility
-        secEl.style.display = secItem.visible === false ? 'none' : '';
-        // Move to bottom of main to enforce configured order
-        mainContent.appendChild(secEl);
+        const targetDisplay = secItem.visible === false ? 'none' : '';
+        if (secEl.style.display !== targetDisplay) {
+          secEl.style.display = targetDisplay;
+        }
+        resolvedSections.push(secEl);
       }
     });
+
+    // Only reorder DOM nodes if actual order differs from configured order
+    const currentSections = Array.from(mainContent.children).filter(el => resolvedSections.includes(el));
+    const needsReorder = resolvedSections.length === currentSections.length &&
+      resolvedSections.some((el, idx) => currentSections[idx] !== el);
+    if (needsReorder) {
+      resolvedSections.forEach(secEl => mainContent.appendChild(secEl));
+    }
   }
 
   // 2. Hydrate Global Business Contact Info
   if (config.business) {
     const { primaryPhone, phoneRaw, email, whatsapp, address } = config.business;
 
-    // Update all tel: links
+    // Update all tel: links safely (preserve SVG icons & tooltips)
     if (primaryPhone || phoneRaw) {
+      const cleanRaw = phoneRaw || primaryPhone.replace(/[^0-9]/g, '');
       document.querySelectorAll('a[href^="tel:"]').forEach(el => {
-        el.href = `tel:+${phoneRaw || primaryPhone.replace(/[^0-9]/g, '')}`;
-        if (el.innerText.includes('7737243812') || el.innerText.includes('+91')) {
-          el.innerText = primaryPhone;
+        el.href = `tel:+${cleanRaw}`;
+
+        // Icon-only floating or social circle buttons: only update tooltip/aria-label, never innerText
+        if (el.classList.contains('floating-btn') || el.classList.contains('social-circle-link')) {
+          const tip = el.querySelector('.floating-btn-tooltip');
+          if (tip && primaryPhone) tip.textContent = `Call ${primaryPhone}`;
+          return;
+        }
+
+        // Links containing an SVG icon + span text
+        if (el.querySelector('svg')) {
+          const labelSpan = Array.from(el.querySelectorAll('span')).find(sp =>
+            !sp.classList.contains('floating-btn-tooltip') &&
+            (sp.textContent.includes('7737243812') || sp.textContent.includes('+91'))
+          );
+          if (labelSpan && primaryPhone) {
+            labelSpan.textContent = labelSpan.textContent.trim().startsWith('Call') ? `Call ${primaryPhone}` : primaryPhone;
+          }
+          return;
+        }
+
+        if (primaryPhone && (el.textContent.includes('7737243812') || el.textContent.includes('+91'))) {
+          el.textContent = primaryPhone;
         }
       });
     }
@@ -118,18 +148,28 @@ export function applySiteCmsConfig(config) {
     if (whatsapp) {
       const waNumber = whatsapp.replace(/[^0-9]/g, '');
       document.querySelectorAll('a[href*="wa.me"], a[href*="api.whatsapp.com"]').forEach(el => {
-        const url = new URL(el.href);
-        const textParam = url.searchParams.get('text') || '';
-        el.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(textParam || 'Hello Skytech Team, I need structural consultation.')}`;
+        try {
+          const url = new URL(el.href);
+          const textParam = url.searchParams.get('text') || '';
+          el.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(textParam || 'Hello Skytech Team, I need structural consultation.')}`;
+        } catch (e) {}
       });
     }
 
-    // Update all mailto: links
+    // Update all mailto: links safely (preserve SVG icons)
     if (email) {
       document.querySelectorAll('a[href^="mailto:"]').forEach(el => {
         el.href = `mailto:${email}`;
-        if (el.innerText.includes('@')) {
-          el.innerText = email;
+        if (el.classList.contains('floating-btn') || el.classList.contains('social-circle-link')) {
+          return;
+        }
+        if (el.querySelector('svg')) {
+          const labelSpan = Array.from(el.querySelectorAll('span')).find(sp => sp.textContent.includes('@'));
+          if (labelSpan) labelSpan.textContent = email;
+          return;
+        }
+        if (el.textContent.includes('@')) {
+          el.textContent = email;
         }
       });
     }

@@ -36,7 +36,11 @@
   <link rel="preload" as="image" href="assets/images/hero-slide-1.webp" type="image/webp" media="(max-width: 991px)" fetchpriority="high">
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.min.css?v=20261202">
+    <!-- Non-blocking Google Fonts (Fast Mobile FCP) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="assets/css/style.min.css?v=20261202c">
 
   <!-- Schema.org Structured Data -->
   <script type="application/ld+json">
@@ -391,6 +395,7 @@
                    class="hero-clean-img"
                    fetchpriority="high"
                    loading="eager"
+                   decoding="sync"
                    width="1920"
                    height="850">
             </picture>
@@ -870,7 +875,7 @@
 
         <!-- Project Cards Grid (Dynamic JS populated & static fallback) -->
         <div class="projects-grid" id="projectsGrid">
-          <!-- Populated by assets/js/main.js -->
+          <!-- Populated by assets/js/main.min.js?v=20261202c -->
         </div>
       </div>
     </section>
@@ -1448,6 +1453,10 @@
 
         <!-- Form -->
         <div class="consultation-form-wrap">
+          <div class="popup-free-badge-banner">
+            <span class="popup-free-pill">★ FREE CONSULTATION</span>
+            <span class="popup-free-sub">Get Expert Structural Advice &amp; 15–25% Steel Savings</span>
+          </div>
           <form class="consultation-enquiry-form" id="popupEnquiryForm">
             <div class="form-group">
               <label class="form-label" for="popupFullName">Full Name <span class="req">*</span></label>
@@ -1587,7 +1596,7 @@
   </div>
 
   <!-- JavaScript Modules -->
-  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/main.min.js?v=20261202c"></script>
   <script type="module" src="assets/js/ai-assistant.js"></script>
   <script type="module" src="assets/js/video-player.js"></script>
 
