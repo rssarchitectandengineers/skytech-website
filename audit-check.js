@@ -5,6 +5,7 @@ const htmlFiles = [
   'index.html',
   'services.html',
   'projects.html',
+  'drawing-to-execution.html',
   'blog.html',
   'contact.html',
   'privacy.html',
@@ -67,7 +68,7 @@ for (const file of htmlFiles) {
   }
 
   // 5. Check consultation modal & CTAs on main functional pages
-  if (['index.html', 'services.html', 'projects.html', 'blog.html', 'contact.html'].includes(file)) {
+  if (['index.html', 'services.html', 'projects.html', 'drawing-to-execution.html', 'blog.html', 'contact.html'].includes(file)) {
     const hasModal = content.includes('id="consultationPopupModal"');
     const hasConsultationBtn = content.includes('data-open-consultation');
     const hasFloating = content.includes('floating-actions-container');

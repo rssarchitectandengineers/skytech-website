@@ -156,53 +156,53 @@ function initMobileNav() {
     });
   });
 
-  // Multi-Level Hierarchy Dropdown Interaction (StructureX Pattern: Desktop Hover & Mobile Accordion)
-  const hierarchyGroups = document.querySelectorAll('.hierarchy-cat-group');
+  // Multi-Level Hierarchy Dropdown Interaction (Scoped per .hierarchy-dropdown: Engineering Expertise & Drawing to Execution)
+  const hierarchyContainers = document.querySelectorAll('.hierarchy-dropdown');
 
-  // Desktop: Ensure first category (01) is active by default when viewing on desktop
-  const checkDesktopHierarchy = () => {
-    if (window.innerWidth > 991) {
-      const anyActive = Array.from(hierarchyGroups).some(g => g.classList.contains('active'));
-      if (!anyActive && hierarchyGroups.length > 0) {
-        hierarchyGroups[0].classList.add('active');
-      }
-    } else {
-      // On mobile, remove desktop active class so nothing stays stuck
-      hierarchyGroups.forEach(g => g.classList.remove('active'));
-    }
-  };
-  checkDesktopHierarchy();
-  window.addEventListener('resize', checkDesktopHierarchy);
+  hierarchyContainers.forEach(dropdownEl => {
+    const groups = dropdownEl.querySelectorAll('.hierarchy-cat-group');
+    if (!groups.length) return;
 
-  hierarchyGroups.forEach(group => {
-    // Desktop: Mouse hover switches active panel smoothly
-    group.addEventListener('mouseenter', () => {
+    const checkContainerDesktopHierarchy = () => {
       if (window.innerWidth > 991) {
-        hierarchyGroups.forEach(g => g.classList.remove('active'));
-        group.classList.add('active');
+        const anyActive = Array.from(groups).some(g => g.classList.contains('active'));
+        if (!anyActive) {
+          groups[0].classList.add('active');
+        }
+      } else {
+        groups.forEach(g => g.classList.remove('active'));
       }
-    });
+    };
 
-    // Mobile: Tapping header toggles accordion and rotates chevron
-    const catHeader = group.querySelector('.hierarchy-cat-header');
-    if (catHeader) {
-      catHeader.addEventListener('click', (e) => {
-        if (window.innerWidth <= 991) {
-          e.preventDefault();
-          e.stopPropagation();
-          const isOpen = group.classList.contains('mobile-open');
-          // Close all groups
-          hierarchyGroups.forEach(g => {
-            g.classList.remove('mobile-open');
-            g.classList.remove('active');
-          });
-          // If not previously open, open it
-          if (!isOpen) {
-            group.classList.add('mobile-open');
-          }
+    checkContainerDesktopHierarchy();
+    window.addEventListener('resize', checkContainerDesktopHierarchy);
+
+    groups.forEach(group => {
+      group.addEventListener('mouseenter', () => {
+        if (window.innerWidth > 991) {
+          groups.forEach(g => g.classList.remove('active'));
+          group.classList.add('active');
         }
       });
-    }
+
+      const catHeader = group.querySelector('.hierarchy-cat-header');
+      if (catHeader) {
+        catHeader.addEventListener('click', (e) => {
+          if (window.innerWidth <= 991) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isOpen = group.classList.contains('mobile-open');
+            groups.forEach(g => {
+              g.classList.remove('mobile-open');
+              g.classList.remove('active');
+            });
+            if (!isOpen) {
+              group.classList.add('mobile-open');
+            }
+          }
+        });
+      }
+    });
   });
 
   // Tapping any hierarchy sub-link closes mobile drawer and allows normal navigation

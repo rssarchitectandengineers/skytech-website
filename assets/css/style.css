@@ -5929,3 +5929,339 @@ textarea:focus-visible {
   text-transform: uppercase;
   display: inline-block;
 }
+
+/* ==========================================================================
+   Drawing to Execution Hierarchy Dropdown & Responsive Gallery Page
+   ========================================================================== */
+@media (min-width: 992px) and (max-width: 1260px) {
+  .nav-list {
+    gap: 0.85rem;
+  }
+  .nav-link {
+    font-size: 0.86rem;
+    padding: 0.5rem 0.2rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .hierarchy-dropdown.hierarchy-dropdown-dte {
+    left: auto;
+    right: -120px;
+    width: 780px;
+  }
+  .hierarchy-dropdown-dte .hierarchy-container {
+    min-height: 360px;
+  }
+  .hierarchy-dropdown-dte .hierarchy-categories-col {
+    width: 260px;
+  }
+  .hierarchy-dropdown-dte .hierarchy-sub-menu {
+    left: 260px;
+  }
+  .hierarchy-dropdown-dte .dte-sub-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+  .hierarchy-dropdown-dte .hierarchy-sub-link {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #f1f5f9;
+    border-radius: 8px;
+  }
+  .hierarchy-dropdown-dte .hierarchy-sub-link:hover {
+    border-color: #bae6fd;
+    background: #f0f9ff;
+  }
+}
+
+/* Dedicated Drawing to Execution Gallery Controls */
+.dte-section {
+  padding: 3.25rem 0 4.5rem;
+  background: #f8fafc;
+}
+
+.dte-mode-switcher {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.dte-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  color: #1e293b;
+  font-weight: 800;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.dte-mode-btn .mode-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: #e0f2fe;
+  color: #0284c7;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.dte-mode-btn:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+.dte-mode-btn.active {
+  background: linear-gradient(135deg, #0b1523 0%, #0284c7 100%);
+  border-color: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 10px 25px -6px rgba(2, 132, 199, 0.45);
+}
+
+.dte-mode-btn.active .mode-num {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+}
+
+.dte-category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-bottom: 2.25rem;
+}
+
+.dte-cat-pill {
+  padding: 0.52rem 1.05rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dte-cat-pill:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+  background: #f0f9ff;
+}
+
+.dte-cat-pill.active {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+
+.dte-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.dte-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+}
+
+.dte-card:hover {
+  transform: translateY(-4px);
+  border-color: #38bdf8;
+  box-shadow: 0 14px 28px -8px rgba(2, 132, 199, 0.16);
+}
+
+.dte-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(210px, 58vw, 260px);
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+@media (min-width: 768px) {
+  .dte-card-img-wrap {
+    height: 240px;
+  }
+}
+
+.dte-card-img-wrap picture {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dte-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  display: block;
+}
+
+.dte-placeholder-box {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0b1523 0%, #15243a 100%);
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  gap: 0.6rem;
+}
+
+.dte-placeholder-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.15);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dte-zoom-pill {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(11, 21, 35, 0.78);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+.dte-card-body {
+  padding: 1.2rem 1.35rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.dte-card-kicker {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #0284c7;
+  margin-bottom: 0.35rem;
+}
+
+.dte-card-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0b1523;
+  margin: 0 0 0.45rem 0;
+  line-height: 1.35;
+}
+
+.dte-card-desc {
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Lightbox Zoom Modal */
+.dte-lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 13, 23, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.dte-lightbox.active {
+  display: flex;
+}
+
+.dte-lightbox-inner {
+  max-width: 1100px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.dte-lightbox-inner img {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #0b1523;
+}
+
+.dte-lightbox-caption {
+  color: #f1f5f9;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.dte-lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  font-size: 1.35rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .dte-grid {
+    grid-template-columns: 1fr;
+  }
+  .dte-mode-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.75rem 1.2rem;
+  }
+}
