@@ -971,7 +971,13 @@
 
       modeBtns.forEach(btn => {
         btn.addEventListener('click', () => {
-          setView(btn.getAttribute('data-dte-view'));
+          const nextView = btn.getAttribute('data-dte-view');
+          setView(nextView);
+          try {
+            const u = new URL(window.location.href);
+            u.searchParams.set('view', nextView);
+            history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+          } catch (e) {}
         });
       });
 
@@ -982,6 +988,11 @@
       executionPills.forEach(pill => {
         pill.addEventListener('click', () => filterCategory(executionPills, executionCards, pill.getAttribute('data-cat')));
       });
+
+      // Clean any legacy #menu hash so Back button never triggers mobile menu drawer over gallery photos
+      if (window.location.hash === '#menu') {
+        try { history.replaceState(history.state, '', window.location.pathname + window.location.search); } catch (e) {}
+      }
 
       // Sync from URL query params (?view=drawing|execution&cat=...)
       const params = new URLSearchParams(window.location.search);
@@ -994,26 +1005,76 @@
         filterCategory(drawingPills, drawingCards, qCat);
       }
 
-      // Lightbox zoom viewer
+      // Lightbox zoom viewer with browser/mobile Back button & exact scroll retention
       const lb = document.getElementById('dteLightbox');
       const lbImg = document.getElementById('dteLightboxImg');
       const lbCap = document.getElementById('dteLightboxCaption');
       const lbClose = document.getElementById('dteLightboxClose');
+      let lbOpen = false;
+      let lbTriggerEl = null;
+      let lbSavedScrollY = 0;
+
+      function closeLightboxUI() {
+        if (!lb || (!lb.classList.contains('active') && !lbOpen)) return;
+        lb.classList.remove('active');
+        document.body.style.overflow = '';
+        lbOpen = false;
+        const targetY = lbSavedScrollY;
+        const cardEl = lbTriggerEl;
+        requestAnimationFrame(() => {
+          document.body.style.overflow = '';
+          if (typeof targetY === 'number' && Math.abs(window.scrollY - targetY) > 30) {
+            window.scrollTo(0, targetY);
+          } else if (cardEl) {
+            const rect = cardEl.getBoundingClientRect();
+            if (rect.top < 0 || rect.bottom > window.innerHeight) {
+              cardEl.scrollIntoView({ block: 'center', behavior: 'instant' });
+            }
+          }
+        });
+      }
+
+      function requestCloseLightbox() {
+        if (!lbOpen) return;
+        if (history.state && history.state.dteLightbox) {
+          history.back();
+        } else {
+          closeLightboxUI();
+        }
+      }
 
       document.querySelectorAll('[data-zoom-src]').forEach(el => {
         el.addEventListener('click', () => {
           const src = el.getAttribute('data-zoom-src');
           const cap = el.getAttribute('data-zoom-caption') || '';
+          lbTriggerEl = el.closest('.dte-card') || el;
+          lbSavedScrollY = window.scrollY;
           if (lbImg) { lbImg.src = src; lbImg.alt = cap; }
           if (lbCap) lbCap.textContent = cap;
-          if (lb) lb.classList.add('active');
+          if (lb) {
+            lb.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            lbOpen = true;
+            try {
+              history.pushState({ dteLightbox: true, scrollY: lbSavedScrollY }, '');
+            } catch (err) {}
+          }
         });
       });
 
       if (lbClose && lb) {
-        lbClose.addEventListener('click', () => lb.classList.remove('active'));
-        lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('active'); });
+        lbClose.addEventListener('click', requestCloseLightbox);
+        lb.addEventListener('click', (e) => { if (e.target === lb) requestCloseLightbox(); });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && lbOpen) requestCloseLightbox();
+        });
       }
+
+      window.addEventListener('popstate', () => {
+        if (lbOpen) {
+          closeLightboxUI();
+        }
+      });
     })();
   </script>
 
@@ -1306,7 +1367,7 @@
   </div>
 
 
-  <script type="module" src="assets/js/main.min.js?v=20261202e"></script>
+  <script type="module" src="assets/js/main.min.js?v=20261204h"></script>
   <script type="module" src="assets/js/ai-assistant.js"></script>
 </body>
 </html>

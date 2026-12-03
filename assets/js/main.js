@@ -66,31 +66,27 @@ function initMobileNav() {
 
   collapseAllDropdowns();
 
-  const openDrawer = (updateHash = true) => {
+  const openDrawer = (pushHistory = true) => {
     mainNav.classList.add('mobile-active');
     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
     collapseAllDropdowns();
-    if (updateHash && window.location.hash !== '#menu') {
-      window.location.hash = 'menu';
+    if (pushHistory && !(history.state && history.state.mobileMenu)) {
+      try { history.pushState({ mobileMenu: true }, ''); } catch (e) {}
     }
   };
 
-  const closeDrawer = (updateHash = true) => {
+  const closeDrawer = (popHistory = true) => {
     if (!mainNav.classList.contains('mobile-active')) return;
     mainNav.classList.remove('mobile-active');
     if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
     collapseAllDropdowns();
-    const remainingModal = document.querySelector('.modal-overlay.active');
+    const remainingModal = document.querySelector('.modal-overlay.active, .dte-lightbox.active');
     if (!remainingModal) {
       document.body.style.overflow = '';
     }
-    if (updateHash && window.location.hash === '#menu') {
-      if (window.history.length > 1) {
-        window.history.back();
-      } else {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
+    if (popHistory && history.state && history.state.mobileMenu) {
+      window.history.back();
     }
   };
 
@@ -223,31 +219,28 @@ function initMobileNav() {
     }
   });
 
-  // Sync drawer open/closed state with #menu URL hash
-  const syncDrawerWithHash = () => {
+  // Sync drawer open/closed state cleanly with history state (without polluting URLs with #menu)
+  const syncDrawerWithState = () => {
     if (window.innerWidth <= 991) {
       collapseAllDropdowns();
-      if (window.location.hash === '#menu') {
+      if (history.state && history.state.mobileMenu) {
         openDrawer(false);
-      } else if (mainNav.classList.contains('mobile-active')) {
+      } else {
         closeDrawer(false);
       }
     }
   };
 
-  window.addEventListener('hashchange', syncDrawerWithHash);
-  window.addEventListener('popstate', syncDrawerWithHash);
+  window.addEventListener('popstate', syncDrawerWithState);
   window.addEventListener('pageshow', () => {
     collapseAllDropdowns();
-    if (window.location.hash === '#menu') {
-      openDrawer(false);
+    if (!(history.state && history.state.mobileMenu)) {
+      closeDrawer(false);
+      if (!document.querySelector('.modal-overlay.active, .dte-lightbox.active')) {
+        document.body.style.overflow = '';
+      }
     }
   });
-
-  // Check on initial load
-  if (window.location.hash === '#menu') {
-    openDrawer(false);
-  }
 }
 
 /* ----------
