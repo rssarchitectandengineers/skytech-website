@@ -6265,3 +6265,49 @@ textarea:focus-visible {
     padding: 0.75rem 1.2rem;
   }
 }
+
+/* Execution Gallery Stage-Wise Intro Banner */
+.dte-exec-intro {
+  background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0284c7;
+  border-radius: 12px;
+  padding: 1.1rem 1.35rem;
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+.dte-exec-intro-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #0369a1;
+  margin-bottom: 0.3rem;
+}
+.dte-exec-intro-title {
+  font-family: var(--font-heading, 'Space Grotesk', sans-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0b1523;
+  line-height: 1.35;
+  margin: 0 0 0.35rem;
+}
+.dte-exec-intro-desc {
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.6;
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .dte-exec-intro {
+    padding: 0.95rem 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .dte-exec-intro-title {
+    font-size: 0.98rem;
+  }
+  .dte-exec-intro-desc {
+    font-size: 0.85rem;
+  }
+}
