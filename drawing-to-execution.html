@@ -26,7 +26,7 @@
     "@type": "CollectionPage",
     "name": "Drawing to Execution Gallery | The Skytech Structural Consultant",
     "url": "https://theskytech.in/drawing-to-execution.html",
-    "description": "Structural engineering GFC drawing gallery across 8 building sectors and verified on-site execution inspection photographs."
+    "description": "Structural engineering GFC drawing gallery across major building sectors and verified on-site execution inspection photographs."
   }
   </script>
 </head>
@@ -222,57 +222,13 @@
                       <svg class="hierarchy-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                     </div>
                     <div class="hierarchy-sub-menu">
-                      <div class="hierarchy-sub-heading">Drawing Gallery Categories</div>
-                      <div class="dte-sub-grid">
-                        <a href="drawing-to-execution.html?view=drawing&amp;cat=residential" class="hierarchy-sub-link">
-                          <div class="sub-link-body">
-                            <strong>Residential Drawing</strong>
-                            <p>Villas, apartments &amp; multi-storey RCC</p>
-                          </div>
-                        </a>
-                        <a href="drawing-to-execution.html?view=drawing&amp;cat=commercial" class="hierarchy-sub-link">
-                          <div class="sub-link-body">
-                            <strong>Commercial Drawing</strong>
-                            <p>Malls, offices &amp; basement GFC sets</p>
-                          </div>
-                        </a>
-                        <a href="drawing-to-execution.html?view=drawing&amp;cat=industrial" class="hierarchy-sub-link">
-                          <div class="sub-link-body">
-                            <strong>Industrial Drawing</strong>
-                            <p>Factories, cranes &amp; plant structures</p>
-                          </div>
-                        </a>
-                        <a href="drawing-to-execution.html?view=drawing&amp;cat=educational" class="hierarchy-sub-link">
-                          <div class="sub-link-body">
-                            <strong>Educational Drawing</strong>
-                            <p>Schools, campuses &amp; auditoriums</p>
-                          </div>
-                        </a>
-                        <a href="drawing-to-execution.html?view=drawing&amp;cat=hotel" class="hierarchy-sub-link">
-                          <div class="sub-link-body">
-                            <strong>Hotel Drawing</strong>
-                            <p>Resorts, heritage &amp; hospitality framing</p>
-                          </div>
-                        </a>
-                        <a href="drawing-to-execution.html?view=drawing&amp;cat=peb" class="hierarchy-sub-link">
-                          <div class="sub-link-body">
-                            <strong>PEB Drawings</strong>
-                            <p>Pre-engineered steel portal sheds</p>
-                          </div>
-                        </a>
-                        <a href="drawing-to-execution.html?view=drawing&amp;cat=renovation" class="hierarchy-sub-link">
-                          <div class="sub-link-body">
-                            <strong>Renovation &amp; Strengthening Drawings</strong>
-                            <p>Jacketing, CFRP &amp; retrofitting details</p>
-                          </div>
-                        </a>
-                        <a href="drawing-to-execution.html?view=drawing&amp;cat=government" class="hierarchy-sub-link">
-                          <div class="sub-link-body">
-                            <strong>Government Drawings</strong>
-                            <p>Institutional &amp; public infrastructure</p>
-                          </div>
-                        </a>
-                      </div>
+                      <div class="hierarchy-sub-heading">Curated GFC Blueprint Showcase</div>
+                      <a href="drawing-to-execution.html?view=drawing&amp;cat=all" class="hierarchy-sub-link">
+                        <div class="sub-link-body">
+                          <strong>All Structural Drawings</strong>
+                          <p>Curated RCC, steel &amp; PEB structural working drawings</p>
+                        </div>
+                      </a>
                     </div>
                   </div>
 
@@ -336,7 +292,7 @@
       <span class="hero-badge">DRAWING TO EXECUTION • LIVE PORTFOLIO SHOWCASE</span>
       <h1 class="hero-title">From Precision GFC Drawings to Zero-Defect Site Execution</h1>
       <p class="hero-description">
-        Inspect our structural engineering GFC drawing sets across 8 building sectors alongside real on-site reinforcement, cover block, soil testing, and construction quality checks.
+        Inspect our structural engineering GFC drawing sets across major building sectors alongside real on-site reinforcement, cover block, soil testing, and construction quality checks.
       </p>
     </div>
   </section>
@@ -362,15 +318,7 @@
            =========================== -->
       <section id="panelDrawingGallery" aria-label="Drawing Gallery">
         <div class="dte-category-bar" id="drawingCatFilters">
-          <button type="button" class="dte-cat-pill active" data-cat="all">All Drawings (8 Categories)</button>
-          <button type="button" class="dte-cat-pill" data-cat="residential">Residential Drawing</button>
-          <button type="button" class="dte-cat-pill" data-cat="commercial">Commercial Drawing</button>
-          <button type="button" class="dte-cat-pill" data-cat="industrial">Industrial Drawing</button>
-          <button type="button" class="dte-cat-pill" data-cat="educational">Educational Drawing</button>
-          <button type="button" class="dte-cat-pill" data-cat="hotel">Hotel Drawing</button>
-          <button type="button" class="dte-cat-pill" data-cat="peb">PEB Drawings</button>
-          <button type="button" class="dte-cat-pill" data-cat="renovation">Renovation &amp; Strengthening Drawings</button>
-          <button type="button" class="dte-cat-pill" data-cat="government">Government Drawings</button>
+          <button type="button" class="dte-cat-pill active" data-cat="all">All Structural Drawings</button>
         </div>
 
         <div class="dte-grid" id="drawingGalleryGrid">
@@ -997,7 +945,9 @@
       // Sync from URL query params (?view=drawing|execution&cat=...)
       const params = new URLSearchParams(window.location.search);
       const qView = params.get('view') === 'execution' ? 'execution' : 'drawing';
-      const qCat = params.get('cat') || 'all';
+      const rawCat = params.get('cat') || 'all';
+      const activePills = qView === 'execution' ? executionPills : drawingPills;
+      const qCat = [...activePills].some(p => p.getAttribute('data-cat') === rawCat) ? rawCat : 'all';
       setView(qView);
       if (qView === 'execution') {
         filterCategory(executionPills, executionCards, qCat);
