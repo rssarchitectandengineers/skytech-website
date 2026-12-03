@@ -6311,3 +6311,26 @@ textarea:focus-visible {
     font-size: 0.85rem;
   }
 }
+
+/* Execution Gallery Video Card Support */
+.dte-card-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #0b1523;
+}
+.dte-video-pill {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(11, 21, 35, 0.86);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+  z-index: 2;
+}
