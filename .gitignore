@@ -48,3 +48,8 @@ pnpm-debug.log*
 tmp/
 temp/
 video for error/
+scratch/
+backups/
+*.zip
+backup-website.ps1
+1-CLICK-BACKUP.bat
