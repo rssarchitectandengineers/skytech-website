@@ -6371,22 +6371,117 @@ textarea:focus-visible {
   gap: 0.5rem;
   margin-top: 0.85rem;
 }
+button.dte-sector-tag,
 .dte-sector-tag {
   display: inline-flex;
   align-items: center;
-  padding: 0.38rem 0.82rem;
+  gap: 0.35rem;
+  padding: 0.42rem 0.9rem;
   background: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
   color: #0f172a;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+button.dte-sector-tag:hover {
+  border-color: #0284c7;
+  color: #0369a1;
+  background: #f0f9ff;
+}
+button.dte-sector-tag.active {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+.dte-sector-detail-wrap {
+  margin-top: 1.15rem;
+  background: #ffffff;
+  border: 1px solid #bae6fd;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+}
+.dte-sector-panel[hidden] {
+  display: none;
+}
+.dte-sector-panel-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0369a1;
+  margin: 0 0 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.dte-sector-sublist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.dte-sector-sublist li {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.3rem 0.72rem;
+  border-radius: 8px;
 }
 .dte-sector-request-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.15rem;
+}
+.dte-btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #0284c7;
+  color: #ffffff;
+  border: 1.5px solid #0284c7;
+  padding: 0.68rem 1.3rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.dte-btn-solid:hover {
+  background: #0369a1;
+  border-color: #0369a1;
+  transform: translateY(-1px);
+}
+.dte-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  color: #0369a1;
+  border: 1.5px solid #0284c7;
+  padding: 0.68rem 1.3rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  font-family: inherit;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.dte-btn-outline:hover {
+  background: #f0f9ff;
+  transform: translateY(-1px);
 }
 @media (max-width: 767px) {
   .dte-sector-request-box {

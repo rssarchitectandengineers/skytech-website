@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="assets/css/style.min.css?v=20261206i">
+  <link rel="stylesheet" href="assets/css/style.min.css?v=20261206j">
 
   <script type="application/ld+json">
   {
@@ -652,27 +652,254 @@
             <div>
               <span class="dte-exec-intro-badge">Complete Engineering Portfolio</span>
               <h2 class="dte-sector-request-title">Sector-Wise GFC Drawings Available on Request</h2>
-              <p class="dte-sector-request-sub">Need sector-specific Good-For-Construction (GFC) structural drawings, proof-checking sets, or retrofitting layouts? Explore all sectors covered by The Skytech structural engineering consultancy:</p>
+              <p class="dte-sector-request-sub">Need sector-specific Good-For-Construction (GFC) structural drawings, proof-checking sets, or retrofitting layouts? Click any sector below to explore covered building types:</p>
             </div>
           </div>
-          <div class="dte-sector-tags">
-            <span class="dte-sector-tag">RCC Residential</span>
-            <span class="dte-sector-tag">Commercial</span>
-            <span class="dte-sector-tag">Industrial</span>
-            <span class="dte-sector-tag">Educational</span>
-            <span class="dte-sector-tag">Hotel</span>
-            <span class="dte-sector-tag">Government &amp; Public Buildings</span>
-            <span class="dte-sector-tag">Steel Structure</span>
-            <span class="dte-sector-tag">MS Structures Design</span>
-            <span class="dte-sector-tag">PEB Structure Design (Pre-Engineered Buildings)</span>
-            <span class="dte-sector-tag">Renovation &amp; Strengthening</span>
-            <span class="dte-sector-tag">Structural Assessment &amp; Rehabilitation</span>
-            <span class="dte-sector-tag">Building Structural Audit</span>
-            <span class="dte-sector-tag">Building Stability Assessment</span>
+          <div class="dte-sector-tags" id="dteSectorTabs" role="tablist" aria-label="Structural Sectors">
+            <button type="button" class="dte-sector-tag active" data-sector-tab="rcc-residential" role="tab" aria-selected="true">RCC Residential</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="commercial" role="tab" aria-selected="false">Commercial</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="industrial" role="tab" aria-selected="false">Industrial</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="educational" role="tab" aria-selected="false">Educational</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="hotel" role="tab" aria-selected="false">Hotel</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="government" role="tab" aria-selected="false">Government &amp; Public Buildings</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="steel-structure" role="tab" aria-selected="false">Steel Structure</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="ms-structures" role="tab" aria-selected="false">MS Structures Design</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="peb-design" role="tab" aria-selected="false">PEB Structure Design (Pre-Engineered Buildings)</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="renovation" role="tab" aria-selected="false">Renovation &amp; Strengthening</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="rehabilitation" role="tab" aria-selected="false">Structural Assessment &amp; Rehabilitation</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="structural-audit" role="tab" aria-selected="false">Building Structural Audit</button>
+            <button type="button" class="dte-sector-tag" data-sector-tab="stability-assessment" role="tab" aria-selected="false">Building Stability Assessment</button>
+          </div>
+          <div class="dte-sector-detail-wrap" id="dteSectorDetailWrap">
+            <div class="dte-sector-panel" data-sector-panel="rcc-residential" role="tabpanel">
+              <div class="dte-sector-panel-title">
+                <span>RCC Residential — Covered Building &amp; Structure Types (13)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Independent Houses</li>
+                <li>Residential Bungalows</li>
+                <li>Luxury Villas</li>
+                <li>Duplex Houses</li>
+                <li>Row Houses</li>
+                <li>Apartments</li>
+                <li>Residential Multi-Storey Buildings</li>
+                <li>Group Housing Projects</li>
+                <li>High-Rise Residential Buildings</li>
+                <li>Low-Rise Residential Buildings</li>
+                <li>Farm Houses</li>
+                <li>Affordable Housing</li>
+                <li>Housing Complexes</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="commercial" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>Commercial — Covered Building &amp; Structure Types (10)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Shopping Malls &amp; Multiplexes</li>
+                <li>Corporate Office Towers</li>
+                <li>Commercial Complexes &amp; Plazas</li>
+                <li>IT Parks &amp; Tech Campuses</li>
+                <li>Showrooms &amp; Retail Centers</li>
+                <li>Coaching &amp; Commercial Hubs</li>
+                <li>Banquet Halls &amp; Convention Centers</li>
+                <li>Mixed-Use Commercial Buildings</li>
+                <li>Multi-Level Car Parking Structures</li>
+                <li>Business &amp; Retail Plazas</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="industrial" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>Industrial — Covered Building &amp; Structure Types (9)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Manufacturing Plants &amp; Factory Buildings</li>
+                <li>Heavy Machine &amp; Press Foundations</li>
+                <li>Industrial Warehouses &amp; Logistics Hubs</li>
+                <li>Cold Storage &amp; Agro-Processing Units</li>
+                <li>Marble, Stone &amp; Textile Processing Sheds</li>
+                <li>Chemical &amp; Pharma Process Plants</li>
+                <li>EOT Crane Gantry Girder Bays</li>
+                <li>Industrial Silo &amp; Pipe Rack Foundations</li>
+                <li>Factory Substation &amp; Utility Blocks</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="educational" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>Educational — Covered Building &amp; Structure Types (8)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Senior Secondary Schools (CBSE / RBSE)</li>
+                <li>Engineering &amp; Degree College Campuses</li>
+                <li>University Academic &amp; Admin Blocks</li>
+                <li>Student Hostels &amp; Dormitory Buildings</li>
+                <li>Medical &amp; Nursing Institutes</li>
+                <li>Auditoriums &amp; Seminar Halls</li>
+                <li>Central Libraries &amp; Laboratory Buildings</li>
+                <li>Coaching Institutes &amp; Smart Campuses</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="hotel" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>Hotel — Covered Building &amp; Structure Types (8)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Luxury Heritage Hotels &amp; Palaces</li>
+                <li>Boutique &amp; Business Hotels</li>
+                <li>Destination Wedding Resorts</li>
+                <li>Highway Motels &amp; Club Houses</li>
+                <li>Banquet &amp; Conference Resorts</li>
+                <li>Rooftop Swimming Pool Decks &amp; Terraces</li>
+                <li>Cantilever Porticos &amp; Grand Lobbies</li>
+                <li>Service Apartments &amp; Hospitality Suites</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="government" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>Government &amp; Public Buildings — Covered Building &amp; Structure Types (8)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>PWD / CPWD Institutional Buildings</li>
+                <li>JDA / RIICO / Housing Board LIG-MIG-HIG Flats</li>
+                <li>Government Hospitals &amp; Primary Health Centers</li>
+                <li>Municipal &amp; Panchayat Bhawans</li>
+                <li>Police Stations &amp; Administrative Complexes</li>
+                <li>Railway &amp; Public Transit Utility Buildings</li>
+                <li>Community Centers &amp; Anganwadis</li>
+                <li>Overhead Water Tanks &amp; Public Infrastructure</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="steel-structure" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>Steel Structure — Covered Building &amp; Structure Types (8)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Heavy Industrial Steel Framed Buildings</li>
+                <li>Long-Span Space Frame Roof Trusses</li>
+                <li>Multi-Storey Composite Steel + RCC Buildings</li>
+                <li>Steel Foot-Over Bridges &amp; Walkways</li>
+                <li>Mezzanine Storage &amp; Heavy Deck Platforms</li>
+                <li>Pipe Racks &amp; Technological Steel Towers</li>
+                <li>Commercial Steel Atriums &amp; Skylights</li>
+                <li>Crane Supporting Steel Columns &amp; Bracings</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="ms-structures" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>MS Structures Design — Covered Building &amp; Structure Types (8)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Industrial MS Mezzanine Floor Framing</li>
+                <li>MS Tubular &amp; Hollow-Section Roof Trusses</li>
+                <li>Commercial Entrance Canopies &amp; Facade Framing</li>
+                <li>MS Staircases, Spiral Stairs &amp; Fire Escapes</li>
+                <li>Overhead Water Tank Staging Towers</li>
+                <li>Solar Panel Mounting MS Structures</li>
+                <li>Signboard &amp; Highway Gantry Frames</li>
+                <li>Lift Shaft Enclosure MS Framing</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="peb-design" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>PEB Structure Design (Pre-Engineered Buildings) — Covered Building &amp; Structure Types (8)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Clear-Span Tapered Portal Frame Warehouses</li>
+                <li>Multi-Span Factory &amp; Manufacturing Sheds</li>
+                <li>Logistics &amp; Cold-Chain Distribution Parks</li>
+                <li>PEB Sheds with EOT Crane Beams</li>
+                <li>Agro &amp; Grain Storage PEB Godowns</li>
+                <li>PEB Showroom &amp; Exhibition Hangars</li>
+                <li>Mezzanine-Integrated PEB Office Blocks</li>
+                <li>Wind-Braced High-Bay PEB Sheds</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="renovation" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>Renovation &amp; Strengthening — Covered Building &amp; Structure Types (8)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Existing Column &amp; Beam RCC Jacketing</li>
+                <li>CFRP Carbon Fiber Wrapping &amp; Strengthening</li>
+                <li>Vertical Floor Expansion / Additional Storey Design</li>
+                <li>Slab Opening &amp; Structural Cutout Framing</li>
+                <li>Shear Connector &amp; Epoxy Rebar Anchoring</li>
+                <li>Foundation Underpinning &amp; Footing Enlargement</li>
+                <li>Facade &amp; Porch Cantilever Extension Framing</li>
+                <li>Old Residential &amp; Commercial Building Retrofitting</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="rehabilitation" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>Structural Assessment &amp; Rehabilitation — Covered Building &amp; Structure Types (7)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Honeycombed &amp; Spalled Concrete Repair Design</li>
+                <li>Corroded Rebar Treatment &amp; Micro-Concreting</li>
+                <li>Distress Crack Mapping &amp; Cause Investigation</li>
+                <li>Fire-Damaged Building Rehabilitation Schemes</li>
+                <li>Heritage Masonry Structure Restoration</li>
+                <li>Basement Retaining Wall Water-Leakage Repair</li>
+                <li>Slab Deflection &amp; Vibration Control Solutions</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="structural-audit" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>Building Structural Audit — Covered Building &amp; Structure Types (7)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Rebound Hammer Surface Hardness Audit</li>
+                <li>Ultrasonic Pulse Velocity (UPV) Concrete Testing</li>
+                <li>Concrete Core Extraction &amp; Lab Compression Audit</li>
+                <li>Half-Cell Potential Rebar Corrosion Audit</li>
+                <li>Industrial Factory &amp; Warehouse Safety Audit</li>
+                <li>High-Rise Society Municipal Structural Audit</li>
+                <li>Residual Life &amp; Load-Carrying Evaluation</li>
+              </ul>
+            </div>
+
+            <div class="dte-sector-panel" data-sector-panel="stability-assessment" role="tabpanel" hidden>
+              <div class="dte-sector-panel-title">
+                <span>Building Stability Assessment — Covered Building &amp; Structure Types (7)</span>
+                <span style="font-size: 0.75rem; font-weight: 500; color: #64748b;">Click any sector above to view covered building types</span>
+              </div>
+              <ul class="dte-sector-sublist">
+                <li>Chartered Structural Stability Certification</li>
+                <li>School, College &amp; CBSE Affiliation Stability Reports</li>
+                <li>Factory Act &amp; Industrial License Stability Certificates</li>
+                <li>Hospital, Mall &amp; Public Safety Certificates</li>
+                <li>Rooftop Mobile Tower / Solar Load Stability Check</li>
+                <li>Third-Party Proof Checking &amp; Vetting of Design</li>
+                <li>Seismic Zone II–IV Compliance Verification</li>
+              </ul>
+            </div>
           </div>
           <div class="dte-sector-request-actions">
-            <button type="button" data-open-consultation class="btn btn-primary" style="padding: 0.68rem 1.25rem; font-size: 0.88rem; border-radius: 10px;">Request Sample GFC Drawings</button>
-            <a href="https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20request%20sector-wise%20GFC%20structural%20drawings." target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding: 0.68rem 1.25rem; font-size: 0.88rem; border-radius: 10px; border-color: #0284c7; color: #0369a1;">WhatsApp Drawing Request</a>
+            <button type="button" data-open-consultation class="dte-btn-solid">Request Sample GFC Drawings</button>
+            <a href="https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20request%20RCC%20Residential%20GFC%20structural%20drawings." target="_blank" rel="noopener noreferrer" id="dteSectorWaLink" class="dte-btn-outline">WhatsApp Drawing Request</a>
           </div>
         </div>
       </section>
@@ -1243,6 +1470,28 @@
         if (lbOpen) {
           closeLightboxUI();
         }
+      });
+
+      // Interactive Sector-Wise Building Types Switcher
+      const sectorTabs = document.querySelectorAll('[data-sector-tab]');
+      const sectorPanels = document.querySelectorAll('[data-sector-panel]');
+      const sectorWaLink = document.getElementById('dteSectorWaLink');
+      sectorTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const id = tab.getAttribute('data-sector-tab');
+          sectorTabs.forEach(t => {
+            const active = t === tab;
+            t.classList.toggle('active', active);
+            t.setAttribute('aria-selected', String(active));
+          });
+          sectorPanels.forEach(p => {
+            p.hidden = p.getAttribute('data-sector-panel') !== id;
+          });
+          if (sectorWaLink) {
+            const label = encodeURIComponent(tab.textContent.trim());
+            sectorWaLink.href = 'https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20request%20' + label + '%20GFC%20structural%20drawings.';
+          }
+        });
       });
     })();
   </script>
