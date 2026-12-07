@@ -381,16 +381,22 @@ function initConsultationPopup() {
 
   const triggerNonIntrusivePopup = () => {
     if (autoPopupDone || sessionStorage.getItem('skytech_consultation_dismissed')) return;
-    if (popupModal.classList.contains('active') || document.querySelector('.modal-overlay.active, .dte-lightbox.active')) return;
+    if (
+      popupModal.classList.contains('active') ||
+      document.querySelector('.modal-overlay.active, .dte-lightbox.active, .main-nav.mobile-active')
+    ) return;
     autoPopupDone = true;
     cleanupAutoTriggers();
     openModal(popupModal);
   };
 
   const onScrollEngage = () => {
-    if (autoPopupDone || (Date.now() - loadedAt) < 8000) return;
+    const isMobileViewport = window.innerWidth <= 991;
+    const minWait = isMobileViewport ? 6000 : 8000;
+    const minScrollRatio = isMobileViewport ? 0.35 : 0.50;
+    if (autoPopupDone || (Date.now() - loadedAt) < minWait) return;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    if ((window.scrollY / maxScroll) >= 0.55) {
+    if ((window.scrollY / maxScroll) >= minScrollRatio) {
       triggerNonIntrusivePopup();
     }
   };
@@ -403,7 +409,7 @@ function initConsultationPopup() {
   };
 
   if (!autoPopupDone && !isBlogReader) {
-    delayTimer = setTimeout(triggerNonIntrusivePopup, 28000);
+    delayTimer = setTimeout(triggerNonIntrusivePopup, 25000);
     window.addEventListener('scroll', onScrollEngage, { passive: true });
     document.addEventListener('mouseleave', onExitIntent);
   }
@@ -473,10 +479,22 @@ function initConsultationPopup() {
 
 function openModal(modal) {
   if (!modal) return;
+  const openDrawerEl = document.querySelector('.main-nav.mobile-active');
+  const hadOpenDrawer = Boolean(openDrawerEl);
+  if (openDrawerEl) {
+    openDrawerEl.classList.remove('mobile-active');
+    const toggleBtn = document.querySelector('.mobile-nav-toggle');
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll('.has-dropdown.expanded').forEach(dp => dp.classList.remove('expanded'));
+  }
   modal.classList.add('active');
   document.body.style.overflow = 'hidden';
   try {
-    window.history.pushState({ modalOpen: true, modalId: modal.id }, '');
+    if (hadOpenDrawer && window.history.state && window.history.state.mobileMenu) {
+      window.history.replaceState({ modalOpen: true, modalId: modal.id }, '');
+    } else {
+      window.history.pushState({ modalOpen: true, modalId: modal.id }, '');
+    }
   } catch (err) {}
 }
 

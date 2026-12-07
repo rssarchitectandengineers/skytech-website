@@ -63,7 +63,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" media="print" onload="this.media='all'">
-  <link rel="stylesheet" href="assets/css/style.min.css?v=20261207a">
+  <link rel="stylesheet" href="assets/css/style.min.css?v=20261207b">
 </head>
 <body>
 
@@ -663,8 +663,241 @@
     </div>
   </footer>
 
+<div class="modal-overlay" id="consultationPopupModal" role="dialog" aria-modal="true" aria-labelledby="popupModalTitle">
+    <div class="modal-container">
+      <button type="button" class="modal-close-btn close-modal-btn" aria-label="Close Consultation Modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="consultation-card-inner">
+        <!-- Media Sidebar -->
+        <div class="consultation-card-media">
+          <picture>
+            <source srcset="assets/images/consultation-thumb.webp" type="image/webp">
+            <img src="assets/images/consultation-thumb.jpg" alt="Building structural consultation by The Skytech" loading="lazy" width="400" height="400">
+          </picture>
+          <div class="media-overlay-content">
+            <h2 id="popupModalTitle">Get Expert Structural Engineering Consultation</h2>
+            <p>Consult with our licensed civil &amp; structural engineering team in Jaipur for safe, cost-optimized designs.</p>
+            <div style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1rem;">
+              <a href="tel:+917737243812" class="btn-play-video" style="text-decoration: none;" title="Call The Skytech Structural Consultant">
+                <span class="play-icon-circle" style="background: #0284c7;">
+                  <svg viewBox="0 0 24 24" fill="currentColor" style="width: 12px; height: 12px; margin-left: 0;"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.053 15.053 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1.01A11.36 11.36 0 0 1 8.5 3.99c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/></svg>
+                </span>
+                <span>Call: +91-7737243812</span>
+              </a>
+              <a href="https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20enquire%20about%20your%20structural%20consultancy%20services." target="_blank" rel="noopener noreferrer" class="btn-play-video" style="text-decoration: none; border-color: rgba(37,211,102,0.4);" title="Chat with The Skytech on WhatsApp">
+                <span class="play-icon-circle" style="background: #25d366;">
+                  <svg viewBox="0 0 24 24" fill="currentColor" style="width: 12px; height: 12px; margin-left: 0;"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.07c-.24.67-1.4 1.24-1.92 1.28-.48.04-1.07.06-3.48-.94-2.88-1.2-4.75-4.14-4.89-4.33-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.19.01.44-.07.69.52.25.6.86 2.1.94 2.25.07.16.12.35.02.55-.1.2-.15.32-.3.5-.15.17-.32.39-.46.52-.15.15-.31.31-.13.62.17.3 1.09 1.79 2.34 2.91 1.61 1.43 2.97 1.87 3.39 2.08.42.2.66.18.91-.11.25-.28 1.07-1.25 1.36-1.68.29-.42.57-.35.96-.21.39.14 2.47 1.17 2.89 1.38.42.21.7.31.81.49.1.18.1.96-.14 1.63z"/></svg>
+                </span>
+                <span>WhatsApp Quick Chat</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="consultation-form-wrap">
+          <div class="popup-free-badge-banner">
+            <span class="popup-free-pill">★ FREE CONSULTATION</span>
+            <span class="popup-free-sub">Get Expert Structural Advice &amp; 7–12% Steel Savings</span>
+          </div>
+          <form class="consultation-enquiry-form" id="consultationEnquiryForm">
+            <div class="form-group">
+              <label class="form-label" for="cFullName">Full Name <span class="req">*</span></label>
+              <input type="text" id="cFullName" name="fullName" class="form-control" placeholder="Enter your full name" required autocomplete="name">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cPhone">Phone Number <span class="req">*</span></label>
+              <div class="phone-input-group">
+                <select name="countryCode" class="form-control country-code-select" aria-label="Country Code">
+                  <option value="+91" selected>+91 (India)</option>
+                  <option value="+1">+1 (USA)</option>
+                  <option value="+971">+971 (UAE)</option>
+                  <option value="+44">+44 (UK)</option>
+                </select>
+                <input type="tel" id="cPhone" name="phone" class="form-control" placeholder="Enter 10-digit number" required autocomplete="tel">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cEmail">Email Address (Optional)</label>
+              <input type="email" id="cEmail" name="email" class="form-control" placeholder="name@example.com" autocomplete="email">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cService">Service Required <span class="req">*</span></label>
+              <select id="cService" name="service" class="form-control" required>
+                <option value="" disabled selected>Select required service</option>
+                <option value="RCC Structural Design">RCC Structural Design</option>
+                <option value="Steel Structural Design">Steel Structural Design</option>
+                <option value="PEB Design">PEB Design (Pre-Engineered Buildings)</option>
+                <option value="Structural Audit">Structural Audit</option>
+                <option value="Structural Stability Assessment">Structural Stability Assessment</option>
+                <option value="Retrofitting">Retrofitting &amp; Strengthening</option>
+                <option value="Building Extension Design">Building Extension Design</option>
+                <option value="Project Management Consultancy">Project Management Consultancy (PMC)</option>
+                <option value="Quality Control">Quality Control (QA/QC)</option>
+                <option value="Soil Investigation / SBC Assessment">Soil Investigation / SBC Assessment</option>
+                <option value="Building Cost Reduction">Building Cost Reduction (Approved Drawings)</option>
+                <option value="Other">Other Engineering Services</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cDetails">Project Details</label>
+              <textarea id="cDetails" name="details" class="form-control" placeholder="Describe plot area, number of floors, building type, location..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit-enquiry">
+              <span>Submit Enquiry</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </button>
+
+            <div class="privacy-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>We respect your privacy. Details used only for structural engineering evaluation.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Actions Container -->
+  <div class="floating-actions-container" aria-label="Quick Contact Actions">
+        <!-- Back to Top Floating Button -->
+    <button type="button" class="floating-btn floating-back-to-top" id="backToTopBtn" aria-label="Back to Top" title="Scroll to Top">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 15 12 9 6 15"></polyline>
+      </svg>
+      <span class="floating-btn-tooltip">Back to Top</span>
+    </button>
+<a href="https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20enquire%20about%20structural%20consultancy%20services." 
+       target="_blank" 
+       rel="noopener noreferrer" 
+       class="floating-btn floating-whatsapp" 
+       id="floatingWhatsAppBtn" 
+       title="Chat on WhatsApp (+91-7737243812)"
+       aria-label="Chat with The Skytech on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.07c-.24.67-1.4 1.24-1.92 1.28-.48.04-1.07.06-3.48-.94-2.88-1.2-4.75-4.14-4.89-4.33-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.19.01.44-.07.69.52.25.6.86 2.1.94 2.25.07.16.12.35.02.55-.1.2-.15.32-.3.5-.15.17-.32.39-.46.52-.15.15-.31.31-.13.62.17.3 1.09 1.79 2.34 2.91 1.61 1.43 2.97 1.87 3.39 2.08.42.2.66.18.91-.11.25-.28 1.07-1.25 1.36-1.68.29-.42.57-.35.96-.21.39.14 2.47 1.17 2.89 1.38.42.21.7.31.81.49.1.18.1.96-.14 1.63z"/>
+      </svg>
+      <span class="floating-btn-tooltip">WhatsApp Us</span>
+    </a>
+    <a href="tel:+917737243812" 
+       class="floating-btn floating-call" 
+       id="floatingCallBtn" 
+       title="Call The Skytech (+91-7737243812)"
+       aria-label="Call The Skytech Structural Consultant (+91-7737243812)">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.053 15.053 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1.01A11.36 11.36 0 0 1 8.5 3.99c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z"/>
+      </svg>
+      <span class="floating-btn-tooltip">Call +91-7737243812</span>
+    </a>
+    <button type="button" 
+            class="floating-btn floating-ai" 
+            id="openAiWidgetBtn" 
+            title="The Skytech AI Assistant"
+            aria-label="Open The Skytech Structural AI Assistant">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+        <circle cx="12" cy="5" r="2"></circle>
+        <path d="M12 7v4"></path>
+        <line x1="8" y1="16" x2="8" y2="16"></line>
+        <line x1="16" y1="16" x2="16" y2="16"></line>
+      </svg>
+      <span class="floating-btn-tooltip">The Skytech AI Assistant</span>
+    </button>
+  </div>
+
+  <!-- AI Assistant Widget -->
+  <aside class="ai-assistant-widget" id="aiAssistantWidget">
+    <div class="ai-header">
+      <div class="ai-header-left">
+        <div class="ai-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div class="ai-title"><h2>The Skytech AI Assistant</h2><span class="ai-status"><span class="ai-status-dot"></span> Online • Expert</span></div>
+      </div>
+      <button type="button" class="ai-close-btn" id="closeAiWidgetBtn">×</button>
+    </div>
+    <div class="ai-chat-body" id="aiChatBody">
+      <div class="chat-bubble bot">Hello! Need assistance with structural design, drawing optimization, or scheduling a site visit?</div>
+    </div>
+    <div class="ai-chat-footer">
+      <input type="text" id="aiChatInput" placeholder="Ask about RCC, steel, PEB, cost reduction...">
+      <button type="button" class="btn-send-ai" id="aiSendBtn">➤</button>
+    </div>
+  </aside>
+
+<!-- ==========================================================================
+       Portfolio Access Lead Modal (Mobile & Lead Gate)
+       ========================================================================== -->
+  <div class="modal-overlay" id="portfolioLeadModal" role="dialog" aria-modal="true" aria-labelledby="portfolioModalTitle">
+    <div class="modal-container" style="max-width: 480px;">
+      <button type="button" class="modal-close-btn close-modal-btn" aria-label="Close Modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+
+      <div class="consultation-card-inner" style="grid-template-columns: 1fr;">
+        <div class="consultation-form-wrap" style="padding: 1.75rem 1.5rem;">
+          <div style="text-align: center; margin-bottom: 1.25rem;">
+            <div style="width: 50px; height: 50px; border-radius: 12px; background: rgba(2, 132, 199, 0.1); color: #0284c7; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 0.75rem;">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+            </div>
+            <h2 id="portfolioModalTitle" style="font-size: 1.25rem; font-weight: 800; color: #0b1523; margin-bottom: 0.35rem;">The Skytech Structural Portfolio</h2>
+            <p style="font-size: 0.85rem; color: #64748b; margin: 0; line-height: 1.5;">Please enter your name, mobile number and email ID to view and download our complete engineering project portfolio.</p>
+          </div>
+
+          <form class="portfolio-lead-form" id="portfolioLeadForm">
+            <div class="form-group">
+              <label class="form-label" for="portfolioFullName">Full Name <span class="req">*</span></label>
+              <input type="text" id="portfolioFullName" name="fullName" class="form-control" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="portfolioPhone">Mobile Number <span class="req">*</span></label>
+              <div class="phone-input-group">
+                <select name="countryCode" class="form-control country-code-select" aria-label="Country Code">
+                  <option value="+91" selected>+91</option>
+                  <option value="+1">+1</option>
+                  <option value="+971">+971</option>
+                  <option value="+44">+44</option>
+                </select>
+                <input type="tel" id="portfolioPhone" name="phone" class="form-control" placeholder="Enter mobile number" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="portfolioEmail">Email ID <span class="req">*</span></label>
+              <input type="email" id="portfolioEmail" name="email" class="form-control" placeholder="name@example.com" autocomplete="email" required>
+            </div>
+
+            <button type="submit" class="btn-submit-enquiry" id="portfolioSubmitBtn" style="margin-top: 0.5rem; justify-content: center; width: 100%;">
+              <span>Submit &amp; Open Portfolio</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            </button>
+
+            <div class="privacy-note" style="margin-top: 0.75rem; text-align: center; justify-content: center;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+              <span>Instant access. We protect your privacy &amp; data.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
   <!-- Scripts -->
-  <script type="module" src="assets/js/main.min.js?v=20261207o"></script>
+  <script type="module" src="assets/js/main.min.js?v=20261207p"></script>
   <script type="module" src="assets/js/ai-assistant.js"></script>
 
 </body>
