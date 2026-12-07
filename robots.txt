@@ -18,6 +18,8 @@ Allow: /structural-stability-certificate.html
 Allow: /soil-testing-report.html
 Allow: /structural-audit-rehabilitation.html
 Allow: /pmc-quality-control.html
+Allow: /building-cost-reduction.html
+Allow: /blog/
 Allow: /projects.html
 Allow: /drawing-to-execution.html
 Allow: /blog.html

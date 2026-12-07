@@ -1753,8 +1753,15 @@
       const metaDescEl = document.getElementById('metaDesc');
       if (metaDescEl && blog.excerpt) metaDescEl.setAttribute('content', blog.excerpt);
 
+      const STATIC_BLOG_ROUTES = {
+        1: 'blog/re-engineering-approved-drawings-trims-steel-tonnage.html',
+        2: 'blog/demystifying-is-1893-seismic-design-north-india.html',
+        3: 'blog/peb-vs-conventional-steel-cost-comparison.html',
+        4: 'blog/structural-stability-audit-ndt-testing-guide.html'
+      };
       const canonicalEl = document.getElementById('canonicalLink');
-      const fullUrl = `https://theskytech.in/blog-post.html?id=${blog.id}`;
+      const staticPath = STATIC_BLOG_ROUTES[blog.id];
+      const fullUrl = staticPath ? `https://theskytech.in/${staticPath}` : `https://theskytech.in/blog-post.html?id=${blog.id}`;
       if (canonicalEl) canonicalEl.setAttribute('href', fullUrl);
 
       // OpenGraph & Twitter tags update
@@ -1904,7 +1911,13 @@
       const otherBlogs = combined.filter(b => String(b.id || b.slug) !== String(currentId)).slice(0, 3);
       
       container.innerHTML = otherBlogs.map(b => {
-        const linkHref = b.id ? `blog-post.html?id=${b.id}` : `blog-post.html?slug=${b.slug}`;
+        const STATIC_BLOG_ROUTES = {
+          1: 'blog/re-engineering-approved-drawings-trims-steel-tonnage.html',
+          2: 'blog/demystifying-is-1893-seismic-design-north-india.html',
+          3: 'blog/peb-vs-conventional-steel-cost-comparison.html',
+          4: 'blog/structural-stability-audit-ndt-testing-guide.html'
+        };
+        const linkHref = STATIC_BLOG_ROUTES[b.id] || (b.id ? `blog-post.html?id=${b.id}` : `blog-post.html?slug=${b.slug}`);
         return `
         <article class="blog-card">
           <div class="blog-card-img">

@@ -2005,7 +2005,8 @@ function initPortfolioLeadGate() {
     }
 
     // 3. Automated PDF trigger for mobile
-    const portfolioPdf = 'SkyTech-Structural-Consultancy-Portfolio.pdf';
+    const siteBase = window.location.pathname.includes('/blog/') ? '../' : '';
+    const portfolioPdf = siteBase + 'SkyTech-Structural-Consultancy-Portfolio.pdf';
     setTimeout(() => {
       const downloadAnchor = document.createElement('a');
       downloadAnchor.href = portfolioPdf;
