@@ -10,7 +10,16 @@ User-agent: *
 Allow: /
 Allow: /index.html
 Allow: /services.html
+Allow: /rcc-structural-design.html
+Allow: /steel-structural-design.html
+Allow: /ms-structures.html
+Allow: /peb-structures.html
+Allow: /structural-stability-certificate.html
+Allow: /soil-testing-report.html
+Allow: /structural-audit-rehabilitation.html
+Allow: /pmc-quality-control.html
 Allow: /projects.html
+Allow: /drawing-to-execution.html
 Allow: /blog.html
 Allow: /contact.html
 Allow: /privacy.html
