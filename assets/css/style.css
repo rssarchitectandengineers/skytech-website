@@ -5179,7 +5179,7 @@ textarea:focus-visible {
 
 .rajasthan-locations-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
   gap: 0.85rem;
   margin-bottom: 2.25rem;
 }
@@ -5187,14 +5187,21 @@ textarea:focus-visible {
 .location-pill {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  padding: 0.8rem 1rem;
+  gap: 0.6rem;
+  padding: 0.78rem 0.95rem;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   border-radius: var(--radius-md);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--navy-900);
+  line-height: 1.3;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
   transition: all var(--transition-fast);
 }
 
@@ -5228,6 +5235,23 @@ button.loc-city-btn {
   position: relative;
 }
 
+button.loc-city-btn span {
+  min-width: 0;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+button.loc-city-btn.loc-city-full-row {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 769px) {
+  button.loc-city-btn.loc-city-full-row {
+    justify-content: center;
+  }
+}
+
 button.loc-city-btn.active {
   background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
   border-color: #0284c7;
@@ -5243,8 +5267,10 @@ button.loc-city-btn.active svg {
   background: #f8fafc;
   border: 1.5px solid #bae6fd;
   border-radius: 14px;
-  padding: clamp(1rem, 3vw, 1.35rem);
+  padding: clamp(0.95rem, 3vw, 1.35rem);
   margin: -0.75rem 0 2rem;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .loc-area-panel[hidden] {
@@ -5257,8 +5283,8 @@ button.loc-city-btn.active svg {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.55rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.6rem;
   border-bottom: 1px solid #e2e8f0;
 }
 
@@ -5267,12 +5293,33 @@ button.loc-city-btn.active svg {
   font-weight: 800;
   color: #0369a1;
   margin: 0;
+  line-height: 1.35;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .loc-panel-hint {
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   color: #64748b;
+  line-height: 1.35;
+}
+
+.loc-area-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+}
+
+.loc-area-group-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #475569;
+  margin-bottom: 0.35rem;
 }
 
 .loc-area-tags {
@@ -5281,7 +5328,7 @@ button.loc-city-btn.active svg {
   gap: 0.45rem;
   list-style: none;
   padding: 0;
-  margin: 0 0 0.85rem;
+  margin: 0;
 }
 
 .loc-area-tags li {
@@ -5290,8 +5337,34 @@ button.loc-city-btn.active svg {
   color: #0f172a;
   font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.34rem 0.75rem;
+  line-height: 1.35;
+  padding: 0.35rem 0.72rem;
   border-radius: 8px;
+  max-width: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+}
+
+.loc-area-group.is-vip .loc-area-group-label {
+  color: #0369a1;
+}
+
+.loc-area-group.is-vip .loc-area-tags li {
+  background: #f0f9ff;
+  border-color: #7dd3fc;
+  color: #0c4a6e;
+}
+
+.loc-area-group.is-growth .loc-area-group-label {
+  color: #047857;
+}
+
+.loc-area-group.is-growth .loc-area-tags li {
+  background: #ecfdf5;
+  border-color: #a7f3d0;
+  color: #065f46;
 }
 
 .loc-area-note {
@@ -5303,6 +5376,25 @@ button.loc-city-btn.active svg {
   border-left: 3px solid #0284c7;
   padding: 0.65rem 0.85rem;
   border-radius: 0 8px 8px 0;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.code-chip {
+  display: inline-block;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  color: #0369a1;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  margin: 0.28rem 0.35rem 0.2rem 0;
+  max-width: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 /* Pan-India Coverage Banner */
@@ -5443,24 +5535,38 @@ button.loc-city-btn.active svg {
 
 @media (max-width: 768px) {
   .service-locations-card {
-    padding: 1.75rem 1.25rem;
+    padding: 1.5rem 1rem;
     margin: 2rem 0;
   }
   .locations-main-title {
-    font-size: 1.45rem;
+    font-size: 1.4rem;
+    line-height: 1.3;
   }
   .rajasthan-locations-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.6rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
   }
   .location-pill {
-    padding: 0.65rem 0.75rem;
-    font-size: 0.82rem;
+    padding: 0.6rem 0.65rem;
+    font-size: 0.78rem;
+    gap: 0.42rem;
+    line-height: 1.25;
+  }
+  .location-pill svg {
+    width: 15px;
+    height: 15px;
+  }
+  .loc-panel-heading {
+    font-size: 0.88rem;
+  }
+  .loc-area-tags li {
+    font-size: 0.76rem;
+    padding: 0.32rem 0.62rem;
   }
   .pan-india-banner {
     flex-direction: column;
     align-items: flex-start;
-    padding: 1.5rem 1.25rem;
+    padding: 1.35rem 1.1rem;
     gap: 1rem;
   }
   .engineering-gallery-grid {
