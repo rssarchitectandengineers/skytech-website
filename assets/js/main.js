@@ -363,15 +363,49 @@ function initConsultationPopup() {
 
   const closeBtns = popupModal.querySelectorAll('.close-modal-btn');
 
-  // Auto-open after 3.2 seconds if not dismissed in this session (skip on blog post reader so user can read article)
+  // Non-intrusive trigger: never block on initial page load.
+  // Open once per session after 28s idle OR meaningful scroll engagement (55%+) / exit intent (after >= 8s on page).
   const isBlogReader = window.location.pathname.includes('blog-post.html');
-  const hasDismissed = sessionStorage.getItem('skytech_consultation_dismissed');
-  if (!hasDismissed && !isBlogReader) {
-    setTimeout(() => {
-      if (!sessionStorage.getItem('skytech_consultation_dismissed')) {
-        openModal(popupModal);
-      }
-    }, 3200);
+  let autoPopupDone = Boolean(sessionStorage.getItem('skytech_consultation_dismissed'));
+  const loadedAt = Date.now();
+  let delayTimer = null;
+
+  const cleanupAutoTriggers = () => {
+    if (delayTimer) {
+      clearTimeout(delayTimer);
+      delayTimer = null;
+    }
+    window.removeEventListener('scroll', onScrollEngage);
+    document.removeEventListener('mouseleave', onExitIntent);
+  };
+
+  const triggerNonIntrusivePopup = () => {
+    if (autoPopupDone || sessionStorage.getItem('skytech_consultation_dismissed')) return;
+    if (popupModal.classList.contains('active') || document.querySelector('.modal-overlay.active, .dte-lightbox.active')) return;
+    autoPopupDone = true;
+    cleanupAutoTriggers();
+    openModal(popupModal);
+  };
+
+  const onScrollEngage = () => {
+    if (autoPopupDone || (Date.now() - loadedAt) < 8000) return;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if ((window.scrollY / maxScroll) >= 0.55) {
+      triggerNonIntrusivePopup();
+    }
+  };
+
+  const onExitIntent = (e) => {
+    if (autoPopupDone || (Date.now() - loadedAt) < 8000) return;
+    if (e.clientY <= 0) {
+      triggerNonIntrusivePopup();
+    }
+  };
+
+  if (!autoPopupDone && !isBlogReader) {
+    delayTimer = setTimeout(triggerNonIntrusivePopup, 28000);
+    window.addEventListener('scroll', onScrollEngage, { passive: true });
+    document.addEventListener('mouseleave', onExitIntent);
   }
 
   // Global Click Event Delegation for [data-open-consultation]
@@ -379,6 +413,8 @@ function initConsultationPopup() {
     const trigger = e.target.closest('[data-open-consultation]');
     if (trigger) {
       e.preventDefault();
+      autoPopupDone = true;
+      cleanupAutoTriggers();
       
       // If AI Assistant is currently open, close it
       const aiWidget = document.getElementById('aiAssistantWidget');

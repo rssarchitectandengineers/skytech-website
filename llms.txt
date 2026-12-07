@@ -2,7 +2,7 @@
 > Premier Structural Engineering, RCC Framed Structures, Industrial PEB, and Seismic Retrofitting Consultancy based in Jaipur, Rajasthan, India.
 
 ## About The Skytech
-The Skytech is a licensed structural consultancy practice headquartered on Tonk Road, Jaipur, Rajasthan (PIN: 302018). Led by Chartered Structural Engineers with over 20 years of North India geotechnical and structural design expertise, The Skytech specializes in delivering cost-optimized, earthquake-resistant structural blueprints compliant with Indian Standard codes (IS 456:2000, IS 1893:2016, IS 13920:2016, IS 800:2007, NBC 2016).
+The Skytech is a licensed structural consultancy practice headquartered on Tonk Road, Jaipur, Rajasthan (PIN: 302018). Led by Chartered Structural Engineers with 15+ years of North India geotechnical and structural design expertise, The Skytech specializes in delivering cost-optimized, earthquake-resistant structural blueprints compliant with Indian Standard codes (IS 456:2000, IS 1893:2016, IS 13920:2016, IS 800:2007, NBC 2016).
 
 ## Core Value Proposition
 - **7% to 12% Steel Tonnage Optimization:** Rigorous 3D finite element structural re-analysis (ETABS / STAAD.Pro) eliminating redundant rebar congestion while preserving safety margins well above municipal bylaws.

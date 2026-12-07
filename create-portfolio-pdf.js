@@ -119,7 +119,7 @@ async function generatePortfolio() {
   const introText = [
     'SkyTech is a premier structural engineering consultancy based in Jaipur, Rajasthan,',
     'delivering safe, optimized, and economical engineering solutions across India. With over',
-    '13 years of technical leadership and 50+ landmark projects, we specialize in RCC, structural',
+    '15+ years of technical leadership and 50+ landmark projects, we specialize in RCC, structural',
     'steel, pre-engineered buildings (PEB), structural stability assessments, and building cost reduction.'
   ];
 
@@ -142,7 +142,7 @@ async function generatePortfolio() {
   });
 
   const metrics = [
-    { num: '13+ Years', label: 'Engineering Experience' },
+    { num: '15+ Years', label: 'Engineering Experience' },
     { num: '50+ Landmark', label: 'Projects Completed' },
     { num: '100% Client', label: 'Satisfaction Record' },
     { num: '7-12%', label: 'Steel Cost Reduction' },
