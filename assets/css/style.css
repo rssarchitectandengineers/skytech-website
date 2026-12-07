@@ -5219,6 +5219,92 @@ textarea:focus-visible {
   color: #0369a1;
 }
 
+button.loc-city-btn {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  justify-content: flex-start;
+  position: relative;
+}
+
+button.loc-city-btn.active {
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border-color: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+}
+
+button.loc-city-btn.active svg {
+  color: #e0f2fe;
+}
+
+.loc-area-detail-wrap {
+  background: #f8fafc;
+  border: 1.5px solid #bae6fd;
+  border-radius: 14px;
+  padding: clamp(1rem, 3vw, 1.35rem);
+  margin: -0.75rem 0 2rem;
+}
+
+.loc-area-panel[hidden] {
+  display: none;
+}
+
+.loc-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.loc-panel-heading {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0369a1;
+  margin: 0;
+}
+
+.loc-panel-hint {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.loc-area-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.85rem;
+}
+
+.loc-area-tags li {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.34rem 0.75rem;
+  border-radius: 8px;
+}
+
+.loc-area-note {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #334155;
+  background: #ffffff;
+  border-left: 3px solid #0284c7;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0 8px 8px 0;
+}
+
 /* Pan-India Coverage Banner */
 .pan-india-banner {
   background: linear-gradient(135deg, #0b1523 0%, #15243a 100%);

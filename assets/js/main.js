@@ -24,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initSmoothScroll();
   initFaqAccordion();
   initServiceHashNavigation();
+  initServiceLocationsTabs();
   initInstantPagePrefetch();
   initPortfolioLeadGate();
   initAboutVideoPlayer();
@@ -2103,5 +2104,53 @@ function initAboutVideoPlayer() {
     container.classList.remove('is-playing');
     video.controls = false;
     video.load(); // Reset poster
+  });
+}
+
+/* -------------------------------------------------------------
+ * 21. Service Locations Interactive City -> Area-Wise Selector
+ * ------------------------------------------------------------- */
+function initServiceLocationsTabs() {
+  const section = document.getElementById('service-locations');
+  if (!section) return;
+
+  const tabs = section.querySelectorAll('.loc-city-btn[data-city-tab]');
+  const panels = section.querySelectorAll('.loc-area-panel[data-city-panel]');
+  if (!tabs.length || !panels.length) return;
+
+  const activateCity = (cityKey, shouldScroll) => {
+    tabs.forEach(btn => {
+      const match = btn.getAttribute('data-city-tab') === cityKey;
+      btn.classList.toggle('active', match);
+      btn.setAttribute('aria-selected', match ? 'true' : 'false');
+    });
+
+    let activePanel = null;
+    panels.forEach(panel => {
+      const match = panel.getAttribute('data-city-panel') === cityKey;
+      if (match) {
+        panel.removeAttribute('hidden');
+        activePanel = panel;
+      } else {
+        panel.setAttribute('hidden', '');
+      }
+    });
+
+    if (shouldScroll && activePanel && window.innerWidth <= 991) {
+      const wrap = section.querySelector('.loc-area-detail-wrap');
+      if (wrap) {
+        const rect = wrap.getBoundingClientRect();
+        if (rect.top > window.innerHeight - 90 || rect.top < 70) {
+          wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    }
+  };
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cityKey = btn.getAttribute('data-city-tab');
+      if (cityKey) activateCity(cityKey, true);
+    });
   });
 }
