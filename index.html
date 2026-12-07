@@ -81,7 +81,7 @@
       "name": "Structural Engineering Services",
       "itemListElement": [
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "RCC Structural Design" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Steel Structure Design" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Steel Structural Design" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Building Cost Reduction (Approved Drawings)" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pre-Engineered Building (PEB) Design" } },
         { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Structural Audit and Assessment" } },
@@ -932,7 +932,15 @@
 
         <!-- Project Cards Grid (Dynamic JS populated & static fallback) -->
         <div class="projects-grid" id="projectsGrid">
-          <!-- Populated by assets/js/main.min.js?v=20261207m"blog-slider-section" id="blog" aria-label="Engineering Blog & Updates">
+          <!-- Populated by assets/js/main.min.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         7. Blog & Updates 3D Automatic Slider (Referencing hidpl.com)
+         ========================================================================== -->
+    <section class="blog-slider-section" id="blog" aria-label="Engineering Blog & Updates">
       <div class="container">
         <div class="section-header-flex">
           <div>
@@ -973,7 +981,7 @@
                   <p class="blog-card-excerpt">
                     Finite element load re-distribution, standardized bar cutting lengths, and realistic boundary assumptions eliminate hidden steel wastage without compromising code safety margins.
                   </p>
-                  <a href="blog.html" class="blog-card-link">
+                  <a href="blog-post.html?id=1" class="blog-card-link">
                     <span>Read Full Article</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                   </a>
@@ -999,7 +1007,7 @@
                   <p class="blog-card-excerpt">
                     A practical guide to seismic zone factors, response reduction coefficients (R), and importance factors (I) for high-rise buildings in Zone II, III, and IV across Rajasthan.
                   </p>
-                  <a href="blog.html" class="blog-card-link">
+                  <a href="blog-post.html?id=2" class="blog-card-link">
                     <span>Read Full Article</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                   </a>
@@ -1025,7 +1033,7 @@
                   <p class="blog-card-excerpt">
                     How Pre-Engineered Building technology slashes industrial construction timelines by 40% and achieves column-free 45-meter spans with optimized tapered rafters.
                   </p>
-                  <a href="blog.html" class="blog-card-link">
+                  <a href="blog-post.html?id=3" class="blog-card-link">
                     <span>Read Full Article</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                   </a>
@@ -1051,7 +1059,7 @@
                   <p class="blog-card-excerpt">
                     Standard testing protocols for non-destructive rebound hammer tests, ultrasonic pulse velocity, and core compression testing under IS 516 and IS 456.
                   </p>
-                  <a href="blog.html" class="blog-card-link">
+                  <a href="blog-post.html?id=4" class="blog-card-link">
                     <span>Read Full Article</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
                   </a>
@@ -1339,13 +1347,14 @@
         <div>
           <h3 class="footer-col-title">Our Services</h3>
           <ul class="footer-links-list">
-            <li class="footer-link-item"><a href="services.html#rcc-structural-design">RCC Structural Design</a></li>
-            <li class="footer-link-item"><a href="services.html#steel-structure-design">Steel Structure Design</a></li>
-            <li class="footer-link-item"><a href="services.html#building-cost-reduction">Building Cost Reduction</a></li>
-            <li class="footer-link-item"><a href="services.html#peb-design">Pre-Engineered Building (PEB)</a></li>
-            <li class="footer-link-item"><a href="services.html#structural-audit">Structural Audit &amp; NDT</a></li>
-            <li class="footer-link-item"><a href="services.html#structural-stability">Structural Stability Certificate</a></li>
-            <li class="footer-link-item"><a href="services.html#retrofitting-strengthening">Retrofitting &amp; Jacketing</a></li>
+            <li class="footer-link-item"><a href="rcc-structural-design.html">RCC Structural Design</a></li>
+            <li class="footer-link-item"><a href="steel-structural-design.html">Steel Structural Design</a></li>
+            <li class="footer-link-item"><a href="ms-structures.html">MS Structures</a></li>
+            <li class="footer-link-item"><a href="peb-structures.html">PEB Structures</a></li>
+            <li class="footer-link-item"><a href="structural-stability-certificate.html">Structural Stability Certificate</a></li>
+            <li class="footer-link-item"><a href="soil-testing-report.html">Soil Testing &amp; SBC Report</a></li>
+            <li class="footer-link-item"><a href="structural-audit-rehabilitation.html">Structural Audit &amp; Rehabilitation</a></li>
+            <li class="footer-link-item"><a href="pmc-quality-control.html">PMC &amp; Quality Control</a></li>
           </ul>
         </div>
 
@@ -1544,7 +1553,7 @@
               <select id="popupService" name="service" class="form-control" required>
                 <option value="" disabled selected>Select service</option>
                 <option value="RCC Structural Design">RCC Structural Design</option>
-                <option value="Steel Structure Design">Steel Structure Design</option>
+                <option value="Steel Structural Design">Steel Structural Design</option>
                 <option value="PEB Design">PEB Design (Pre-Engineered Buildings)</option>
                 <option value="Structural Audit">Structural Audit</option>
                 <option value="Structural Stability Assessment">Structural Stability Assessment</option>
@@ -1654,7 +1663,7 @@
   </div>
 
   <!-- JavaScript Modules -->
-  <script type="module" src="assets/js/main.min.js?v=20261207n"></script>
+  <script type="module" src="assets/js/main.min.js?v=20261207o"></script>
   <script type="module" src="assets/js/ai-assistant.js"></script>
   <script type="module" src="assets/js/video-player.js"></script>
 

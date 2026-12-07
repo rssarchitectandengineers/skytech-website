@@ -752,6 +752,34 @@ const PROJECTS_DATA = [
 
 let ACTIVE_PROJECTS = [...PROJECTS_DATA];
 
+function formatProjectLocation(loc) {
+  if (!loc) return 'Jaipur, Rajasthan';
+  return String(loc)
+    .replace(/\bjaipur\b/gi, 'Jaipur')
+    .replace(/\bdelhi\b/gi, 'Delhi')
+    .replace(/\brajasthan\b/gi, 'Rajasthan')
+    .replace(/\s*\/\s*/g, ' / ')
+    .trim();
+}
+
+function formatProjectArea(area) {
+  if (!area) return 'Custom Scope';
+  return String(area)
+    .replace(/^(\d{4,6})\s*sqft$/i, (_, n) => Number(n).toLocaleString('en-IN') + ' sq ft')
+    .replace(/\bsqft\b/gi, 'sq ft')
+    .trim();
+}
+
+function formatProjectSavings(savings) {
+  if (!savings) return 'Optimized Structural Design';
+  let out = String(savings).trim();
+  out = out.replace(/\bupto\b/gi, 'up to');
+  out = out.replace(/(\d+(?:\.\d+)?)\s*(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*lakhs?\b/gi, (_, pct, amt) => `${pct}% ₹${amt} Lakhs`);
+  out = out.replace(/(^|\s)(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*lakhs?\b/gi, (m, pre, amt) => `${pre}₹${amt} Lakhs`);
+  out = out.replace(/\b₹\s*₹/g, '₹');
+  return out;
+}
+
 async function fetchLiveProjects() {
   const SUPABASE_URL = 'https://fzfdddlkclluqpiyjrtx.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_Psu9GXnSc_MXGNgQxP6-Dg_W14RBCVq';
@@ -771,12 +799,12 @@ async function fetchLiveProjects() {
       title: p.title,
       category: p.category,
       categoryName: p.category_name || (p.category.charAt(0).toUpperCase() + p.category.slice(1)),
-      location: p.location || 'Jaipur, Rajasthan',
+      location: formatProjectLocation(p.location),
       image: p.image_url || 'assets/images/project-commercial.jpg',
-      area: p.area || 'Custom Scope',
+      area: formatProjectArea(p.area),
       floors: p.floors || 'Engineered Structure',
       system: p.system || (p.description ? p.description.slice(0, 75) + '...' : 'Engineered RCC / Steel Frame per IS Codes'),
-      steelSavings: p.steel_savings || 'Optimized Structural Design',
+      steelSavings: formatProjectSavings(p.steel_savings),
       codes: 'IS 456, IS 1893, IS 800, NBC 2016',
       description: p.description || 'Structural consultancy and engineering design by The Skytech.'
     }));
@@ -999,7 +1027,7 @@ const SERVICES_DATA = {
     codes: 'IS 456:2000, IS 1893:2016, IS 13920:2016, IS 875 Parts 1-5'
   },
   'steel-structure-design': {
-    title: 'Steel Structure Design',
+    title: 'Steel Structural Design',
     icon: `<path d="M2 20h20M7 20V4l5 4 5-4v16M2 8h20M2 14h20"/>`,
     tagline: 'High-Strength, Long-Span Industrial & Commercial Steel Structures',
     overview: 'Engineered for optimal strength-to-weight ratios, our structural steel designs span industrial factory workshops, heavy conveyor trusses, multi-storey steel framing, and pipe racks per IS 800:2007 (Limit State Method).',
