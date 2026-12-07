@@ -1122,6 +1122,8 @@ button {
   z-index: 2;
 }
 
+.media-overlay-content h2,
+.media-overlay-content h3,
 .media-overlay-content h4 {
   font-size: 1rem;
   font-weight: 800;
@@ -2487,6 +2489,8 @@ textarea.form-control {
   height: 20px;
 }
 
+.ai-title h2,
+.ai-title h3,
 .ai-title h4 {
   font-size: 0.9rem;
   font-weight: 700;
@@ -5245,6 +5249,7 @@ textarea:focus-visible {
   height: 30px;
 }
 
+.pan-india-text h3,
 .pan-india-text h4 {
   font-size: 1.35rem;
   font-weight: 800;
@@ -6491,4 +6496,16 @@ button.dte-sector-tag.active {
     font-size: 0.74rem;
     padding: 0.32rem 0.65rem;
   }
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }

@@ -867,7 +867,7 @@ function renderProjects(projects) {
         <span class="project-category-tag">${p.categoryName}</span>
       </div>
       <div class="project-card-body">
-        <h4 class="project-card-title">${p.title}</h4>
+        <h3 class="project-card-title">${p.title}</h3>
         <div class="project-card-location">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
