@@ -638,7 +638,7 @@ const PROJECTS_DATA = [
     area: '145,000 sq ft',
     floors: 'G + 12 Floors',
     system: 'Earthquake-Resistant RCC Frame with Post-Tensioned Slabs',
-    steelSavings: '14.2% Steel Optimization through Re-Engineering',
+    steelSavings: '9.6% Steel Optimization through Re-Engineering',
     codes: 'IS 456:2000, IS 1893:2016 (Zone II), IS 13920',
     description: 'A 12-storey commercial glass & steel landmark featuring grand double-height entrance lobby, underground double-basement parking with diaphragm retaining walls, and optimized shear wall core.'
   },
@@ -652,7 +652,7 @@ const PROJECTS_DATA = [
     area: '260,000 sq ft',
     floors: 'Single Span High Bay',
     system: 'Pre-Engineered Building (PEB) with 45m Clear Span Portal Framing',
-    steelSavings: '18.5% Tonnage Reduction compared to standard trusses',
+    steelSavings: '11.5% Tonnage Reduction compared to standard trusses',
     codes: 'IS 800:2007 (Limit State), IS 875 Part 3 (Wind Speed 47 m/s)',
     description: 'High-volume logistics and warehousing facility with built-in 10-tonne EOT crane runways, mezzanine administrative deck, and high-tensile Zincalume standing seam roofing.'
   },

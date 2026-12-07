@@ -14,7 +14,7 @@ const projects = [
     area: '145,000 sq ft',
     floors: 'G + 12 Floors',
     system: 'Earthquake-Resistant RCC Frame with Post-Tensioned Slabs',
-    steel_savings: '14.2% Steel Optimization (₹18.4 Lakhs Saved)',
+    steel_savings: '9.6% Steel Optimization (₹12.4 Lakhs Saved)',
     description: 'A landmark commercial mixed-use retail and corporate tower engineered strictly to IS 1893:2016 seismic criteria and IS 13920 ductile detailing.',
     status: 'published',
     submitted_by: 'Owner'
@@ -29,7 +29,7 @@ const projects = [
     area: '85,000 sq ft',
     floors: 'Clear Height: 11.5m',
     system: 'Clear-Span Pre-Engineered Steel Frame with EOT Crane Girders (15T)',
-    steel_savings: '18.7% Tonnage Reduction via Built-Up Tapered Sections',
+    steel_savings: '11.5% Tonnage Reduction via Built-Up Tapered Sections',
     description: 'Custom engineered industrial manufacturing plant featuring a 36-meter clear span without intermediate columns.',
     status: 'published',
     submitted_by: 'Owner'
@@ -44,7 +44,7 @@ const projects = [
     area: '42,000 sq ft (12 Villas)',
     floors: 'Basement + G + 2 Floors',
     system: 'Monolithic RCC Beam-Column Frame with Flat Plates',
-    steel_savings: '12.8% Cement & Rebar Efficiency',
+    steel_savings: '8.4% Cement & Rebar Efficiency',
     description: 'A boutique gated villa enclave designed with cantilevered balconies, column-free internal living spaces, and optimized structural wall arrangements.',
     status: 'published',
     submitted_by: 'Owner'
@@ -59,7 +59,7 @@ const projects = [
     area: '120,000 sq ft',
     floors: 'G + 4 Floors + Auditorium',
     system: 'Heavy RCC Frame with Large-Span Prestressed Auditorium Beams',
-    steel_savings: '16.5% Material Savings on Framing',
+    steel_savings: '10.4% Material Savings on Framing',
     description: 'Multi-storey institutional campus accommodating 2,500 students with large-span lecture halls, laboratories, and an acoustically optimized column-free auditorium.',
     status: 'published',
     submitted_by: 'Owner'
