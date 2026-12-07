@@ -145,7 +145,7 @@ async function generatePortfolio() {
     { num: '15+ Years', label: 'Engineering Experience' },
     { num: '50+ Landmark', label: 'Projects Completed' },
     { num: '100% Client', label: 'Satisfaction Record' },
-    { num: '7-12%', label: 'Steel Cost Reduction' },
+    { num: '7%–12%', label: 'Potential Steel Savings' },
   ];
 
   metrics.forEach((m, idx) => {
@@ -208,7 +208,7 @@ async function generatePortfolio() {
   const services = [
     { title: '1. RCC Structural Design', desc: 'Design of multi-storey foundations, shear walls, flat slabs & transfer girders per IS 456 & IS 13920.' },
     { title: '2. Steel Structure Design', desc: 'Industrial sheds, heavy portal frames, pipe racks, lattice towers & trusses engineered to IS 800:2007.' },
-    { title: '3. Building Cost Reduction (Approved Drawings)', desc: 'Value re-engineering of existing drawings to trim 7-12% steel tonnage while preserving 100% structural safety.' },
+    { title: '3. Building Cost Reduction (Approved Drawings)', desc: 'Achieve potential steel savings of 7%–12%, depending on project requirements, loading conditions, and structural design verification.' },
     { title: '4. Pre-Engineered Building (PEB) Design', desc: 'High-efficiency industrial warehouses, logistics parks, cold storage and manufacturing plant enclosures.' },
     { title: '5. Structural Audit and Assessment', desc: 'Non-Destructive Testing (NDT), rebound hammer, UPV testing, crack propagation mapping and fitness certification.' },
     { title: '6. Structural Stability Assessment', desc: 'Third-party peer reviews, load capacity assessments, stability certification for municipal and statutory compliance.' },

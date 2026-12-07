@@ -17,7 +17,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
     address: 'Near Metro Pillar 75, Mansarovar / Gopalpura Bypass, Jaipur, Rajasthan 302020',
     experienceYears: '15+',
     projectsCount: '500+',
-    steelSavings: '7-12%'
+    steelSavings: '7%–12%'
   },
   announcement: {
     enabled: false,
@@ -28,7 +28,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
   seo: {
     home: {
         metaTitle: 'The Skytech | Structural Consultant in Jaipur (RCC & PEB)',
-        metaDesc: 'Structural Engineering Consultants in Jaipur, Rajasthan for IS 456 RCC, PEB sheds, NDT audits & 7-12% steel tonnage savings. Get free consultation.'
+        metaDesc: 'Structural Engineering Consultants in Jaipur, Rajasthan for IS 456 RCC, PEB sheds, NDT audits & potential steel savings of 7%–12% (project-specific). Get consultation.'
       },
       services: {
         metaTitle: 'Structural Engineering Services Jaipur | The Skytech',
@@ -36,7 +36,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
       },
       projects: {
         metaTitle: 'Structural Engineering Projects Jaipur | The Skytech',
-        metaDesc: 'Explore completed commercial high-rises, industrial PEB sheds, luxury villas & infrastructure across Jaipur & Rajasthan with 7-12% steel savings.'
+        metaDesc: 'Explore completed commercial high-rises, industrial PEB sheds, luxury villas & infrastructure across Jaipur & Rajasthan with potential steel savings of 7%–12%.'
       },
       blog: {
         metaTitle: 'Structural Engineering Blog & IS Guides | The Skytech',
@@ -49,7 +49,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
   },
   hero: {
     tagline: 'Leading Structural Engineering Consultants in Jaipur',
-    headline: 'Engineering Excellence & Proven 7-12% Steel Optimization',
+    headline: 'Potential Steel Savings of 7%–12% Through Structural Design Optimization',
     description: 'Licensed Chartered Structural Engineers delivering IS-compliant RCC frames, high-span PEB industrial structures, and drawing value re-engineering across Rajasthan.',
     primaryBtnText: 'Get Free Drawing Audit',
     primaryBtnUrl: 'contact.html',
@@ -59,7 +59,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
   stats: [
     { id: 'stat-exp', number: '15+', label: 'Years Experience' },
     { id: 'stat-projects', number: '500+', label: 'Projects Delivered' },
-    { id: 'stat-savings', number: '7-12%', label: 'Steel Tonnage Saved' },
+    { id: 'stat-savings', number: '7%–12%', label: 'Potential Steel Savings' },
     { id: 'stat-compliance', number: '100%', label: 'IS Code Compliance' }
   ],
   // Default homepage section order and visibility

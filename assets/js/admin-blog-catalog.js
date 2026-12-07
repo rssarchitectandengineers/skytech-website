@@ -81,7 +81,7 @@ window.AI_BLOG_CATALOG = [
 <p>To prevent over-reinforcement and control construction budget:</p>
 <ul>
   <li><strong>Two-Way Punching Shear Checks:</strong> Ensure raft depth 'd' satisfies punching shear at d/2 perimeter around critical corner columns without requiring shear links: <em>&tau;_v &le; 0.25 &radic;fck</em>.</li>
-  <li><strong>Top vs Bottom Rebar Curtailment:</strong> Maintain continuous bottom rebar between columns to resist positive bending, but curtail top mesh at middle third spans where hogging moments dissipate. This saves <strong>14% to 18% steel tonnage</strong> compared to continuous double-layer mesh.</li>
+  <li><strong>Top vs Bottom Rebar Curtailment:</strong> Maintain continuous bottom rebar between columns to resist positive bending, but curtail top mesh at middle third spans where hogging moments dissipate. This targets <strong>potential steel savings of 7%–12%</strong> depending on design loads, soil SBC, and engineering verification.</li>
   <li><strong>Grade Selection:</strong> Upgrading raft concrete from M25 to M35 reduces required raft slab thickness by 150 mm to 200 mm, saving substantial overall concrete volume and excavation depth.</li>
 </ul>
 
@@ -768,12 +768,12 @@ window.generateProceduralBlogTopic = function(existingTitlesList) {
   const cities = ['Jaipur', 'Sitapura', 'Neemrana', 'Bhiwadi', 'Ajmer', 'Udaipur', 'Kota', 'Delhi-NCR', 'Alwar', 'Jodhpur'];
   const systems = [
     { name: 'Post-Tensioned Flat Plates', code: 'IS 1343:2012', benefit: 'Column-Free Spans & 22% Concrete Reduction', cat: 'High-Rise Engineering' },
-    { name: 'Pre-Engineered Tapered Portal Frames', code: 'IS 800:2007', benefit: '35% Faster Commissioning & 18% Steel Optimization', cat: 'Industrial Design' },
+    { name: 'Pre-Engineered Tapered Portal Frames', code: 'IS 800:2007', benefit: 'Faster Commissioning & Potential Steel Savings of 7%–12%', cat: 'Industrial Design' },
     { name: 'Ductile Shear Wall Dual Systems', code: 'IS 13920:2016', benefit: 'Seismic Zone II/III/IV Drift Control & Column Relief', cat: 'Structural Standards' },
     { name: 'Stiffened Compensated Raft Foundations', code: 'IS 2950:1981', benefit: 'Differential Settlement Elimination on Weak Silt', cat: 'Foundation Engineering' },
     { name: 'Laser Screed SFRC Industrial Floors', code: 'TR34 4th Edition', benefit: 'Heavy Automated Forklift Wear & High-Bay Flatness', cat: 'Industrial Design' },
     { name: 'Non-Destructive UPV & Rebound Testing', code: 'IS 13311:1992', benefit: 'Forensic Health Audits & Statutory Stability Certification', cat: 'Structural Audits' },
-    { name: 'Computerized Bar Bending Schedule (BBS) Nesting', code: 'IS 456:2000', benefit: '15-20% Steel Scrap Elimination & Rebar Savings', cat: 'Cost Optimization' }
+    { name: 'Computerized Bar Bending Schedule (BBS) Nesting', code: 'IS 456:2000', benefit: 'Potential Steel Savings of 7%–12% via BBS Optimization', cat: 'Cost Optimization' }
   ];
   const typologies = [
     'Commercial Multi-Storey Towers',
@@ -825,7 +825,7 @@ window.generateProceduralBlogTopic = function(existingTitlesList) {
         <td><strong>Concrete / Steel Grade</strong></td>
         <td>M30 to M45 Concrete / Fe550D Rebar / E350 Steel</td>
         <td>IS 456 / IS 1786 / IS 2062</td>
-        <td>Higher strength-to-weight ratio saves 12-18% material</td>
+        <td>Potential steel savings of 7%–12% depending on design loads &amp; verification</td>
       </tr>
       <tr>
         <td><strong>Deflection Limits</strong></td>
@@ -859,7 +859,7 @@ window.generateProceduralBlogTopic = function(existingTitlesList) {
   </div>
   <div class="faq-item">
     <div class="faq-question"><strong>Q2: How does The Skytech optimize material quantities for this project typology?</strong></div>
-    <div class="faq-answer">Through 3D finite element re-engineering, moment redistribution per IS 456, and computerized bar bending schedules (BBS), we routinely reduce structural steel and concrete quantities by 7% to 12% without compromising safety factors.</div>
+    <div class="faq-answer">Through 3D finite element re-engineering, moment redistribution per IS 456, and computerized bar bending schedules (BBS), projects can achieve potential steel savings of 7%–12%, depending on project-specific design, loading conditions, structural requirements, and engineering verification, without compromising safety factors.</div>
   </div>
 </div>`
           };

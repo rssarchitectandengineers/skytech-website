@@ -1062,7 +1062,7 @@ const SERVICES_DATA = {
   'building-cost-reduction': {
     title: 'Building Cost Reduction (Approved Drawings)',
     icon: `<path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>`,
-    tagline: 'Trim 7% to 12% Steel & Concrete Costs Without Compromising Safety',
+    tagline: 'Potential Steel Savings of 7%–12% Through Structural Design Optimization',
     overview: 'Have existing approved drawings that appear over-designed or heavily reinforced? The Skytech specializes in value engineering and re-analysis of approved drawings to streamline reinforcement and eliminate unnecessary structural tonnage.',
     deliverables: [
       'Independent Peer Review and Over-Design Diagnostic Audit',

@@ -83,7 +83,7 @@ const projects = [
 
 const blogs = [
   {
-    title: 'How Re-Engineering Approved Drawings Trims 7-12% Steel Tonnage',
+    title: 'How Re-Engineering Approved Drawings Targets Potential Steel Savings of 7%–12%',
     slug: 'how-re-engineering-approved-drawings-trims-7-12-steel-tonnage',
     category: 'Value Engineering',
     excerpt: 'Discover how structural optimization algorithms and IS 456/13920 re-auditing reduce unnecessary rebar congestion without compromising building safety.',
