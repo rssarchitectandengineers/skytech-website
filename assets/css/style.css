@@ -4158,6 +4158,19 @@ textarea.form-control {
   }
 }
 
+@media (max-width: 359px) {
+  .top-bar-left {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem 0.65rem;
+  }
+
+  .top-contact-item a {
+    overflow: visible;
+    text-overflow: clip;
+  }
+}
+
 /* ==========================================================================
    Desktop Action Sheet (Prevents Chrome Profile Chooser on PC)
    ========================================================================== */
