@@ -40,7 +40,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
       },
       blog: {
         metaTitle: 'Structural Engineering Blog & IS Guides | The Skytech',
-        metaDesc: 'Expert IS 456 & IS 1893 structural design guides, value engineering case studies, PEB comparisons & building audit tips by The Skytech Jaipur.'
+        metaDesc: 'Expert IS 456 & IS 1893 structural design guides, 3D FEM value engineering case studies & PEB cost comparisons by The Skytech.'
       },
       contact: {
         metaTitle: 'Contact The Skytech Jaipur | Structural Consultant',
