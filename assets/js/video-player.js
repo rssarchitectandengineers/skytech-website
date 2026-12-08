@@ -28,6 +28,22 @@ function initBrandVideoPlayer() {
   // Track state
   let isDraggingProgress = false;
 
+  // Pre-warm metadata on pointer hover/touch without hurting initial page load (keeps preload="none" on load)
+  const warmVideoMetadata = () => {
+    if (videoEl.preload === 'none') videoEl.preload = 'metadata';
+    const inlineVid = document.getElementById('aboutInlineVideo');
+    if (inlineVid && inlineVid.preload === 'none') inlineVid.preload = 'metadata';
+  };
+  openButtons.forEach(btn => {
+    btn.addEventListener('pointerenter', warmVideoMetadata, { passive: true, once: true });
+    btn.addEventListener('touchstart', warmVideoMetadata, { passive: true, once: true });
+  });
+  const inlineContainer = document.getElementById('aboutVideoContainer');
+  if (inlineContainer) {
+    inlineContainer.addEventListener('pointerenter', warmVideoMetadata, { passive: true, once: true });
+    inlineContainer.addEventListener('touchstart', warmVideoMetadata, { passive: true, once: true });
+  }
+
   // Open modal & start video
   openButtons.forEach(btn => {
     btn.addEventListener('click', (e) => {
