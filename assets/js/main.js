@@ -792,9 +792,10 @@ function formatProjectSavings(savings) {
   if (!savings) return 'Optimized Structural Design';
   let out = String(savings).trim();
   out = out.replace(/\bupto\b/gi, 'up to');
-  out = out.replace(/(\d+(?:\.\d+)?)\s*(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*lakhs?\b/gi, (_, pct, amt) => `${pct}% ₹${amt} Lakhs`);
-  out = out.replace(/(^|\s)(?:₹|rs\.?|inr)?\s*(\d+(?:\.\d+)?)\s*lakhs?\b/gi, (m, pre, amt) => `${pre}₹${amt} Lakhs`);
-  out = out.replace(/\b₹\s*₹/g, '₹');
+  // Normalize currency formatting cleanly without ever splitting multi-digit Lakh numbers (e.g., ₹12.4 Lakhs)
+  out = out.replace(/(^|[\s(])(?:rs\.?|inr)\s*(\d+(?:\.\d+)?)\s*lakhs?\b/gi, (_, pre, amt) => `${pre}₹${amt} Lakhs`);
+  out = out.replace(/(^|[\s(])₹?\s*(\d+(?:\.\d+)?)\s*lakhs?\b/gi, (_, pre, amt) => `${pre}₹${amt} Lakhs`);
+  out = out.replace(/₹\s*₹/g, '₹');
   return out;
 }
 
