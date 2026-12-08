@@ -16,7 +16,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
     whatsapp: '917737243812',
     address: 'Near Metro Pillar 75, Mansarovar / Gopalpura Bypass, Jaipur, Rajasthan 302020',
     experienceYears: '15+',
-    projectsCount: '500+',
+    projectsCount: '50+',
     steelSavings: '7%–12%'
   },
   announcement: {
@@ -58,7 +58,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
   },
   stats: [
     { id: 'stat-exp', number: '15+', label: 'Years Experience' },
-    { id: 'stat-projects', number: '500+', label: 'Projects Delivered' },
+    { id: 'stat-projects', number: '50+', label: 'Projects Completed' },
     { id: 'stat-savings', number: '7%–12%', label: 'Potential Steel Savings' },
     { id: 'stat-compliance', number: '100%', label: 'IS Code Compliance' }
   ],
