@@ -28,7 +28,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
   seo: {
     home: {
         metaTitle: 'The Skytech | Structural Consultant in Jaipur (RCC & PEB)',
-        metaDesc: 'Structural Engineering Consultants in Jaipur, Rajasthan for IS 456 RCC, PEB sheds, NDT audits & potential steel savings of 7%–12% (project-specific). Get consultation.'
+        metaDesc: 'Chartered Structural Engineers in Jaipur for IS 456 RCC, PEB sheds, NDT audits & potential steel savings of 7%–12% (project-specific).'
       },
       services: {
         metaTitle: 'Structural Engineering Services Jaipur | The Skytech',
@@ -224,18 +224,18 @@ export function applySiteCmsConfig(config) {
     }
   }
 
-  // 6. Hydrate SEO Meta Tags per Page
+  // 6. Hydrate SEO Meta Tags strictly on managed CMS routes (never overwrite dedicated service/blog/gallery pages)
   if (config.seo) {
     const path = window.location.pathname.toLowerCase();
-    let pageKey = 'home';
-    if (path.includes('services.html')) pageKey = 'services';
-    else if (path.includes('projects.html')) pageKey = 'projects';
-    else if (path.includes('blog.html')) pageKey = 'blog';
-    else if (path.includes('contact.html')) pageKey = 'contact';
+    let pageKey = null;
+    if (path === '/' || path === '' || /\/index\.html$/.test(path)) pageKey = 'home';
+    else if (/\/services\.html$/.test(path)) pageKey = 'services';
+    else if (/\/projects\.html$/.test(path)) pageKey = 'projects';
+    else if (/\/blog\.html$/.test(path)) pageKey = 'blog';
+    else if (/\/contact\.html$/.test(path)) pageKey = 'contact';
 
-    // Support both multi-page structure and legacy single-page fallback
-    const pageSeo = (config.seo[pageKey]) 
-      ? config.seo[pageKey] 
+    const pageSeo = pageKey && config.seo[pageKey]
+      ? config.seo[pageKey]
       : (pageKey === 'home' && config.seo.metaTitle ? { metaTitle: config.seo.metaTitle, metaDesc: config.seo.metaDesc } : null);
 
     if (pageSeo) {

@@ -910,11 +910,12 @@ function renderProjects(projects) {
 
   grid.innerHTML = projects.map(p => {
     const isRemote = (p.image || '').startsWith('http');
+    const safeTitleAttr = (p.title || 'The Skytech Project').replace(/"/g, '&quot;');
     const imgHtml = isRemote
-      ? `<img src="${p.image}" alt="${p.title} - Structural Design by The Skytech" loading="lazy" width="400" height="200" style="object-fit:cover; width:100%; height:100%;" decoding="async" onerror="this.onerror=null; this.src='${fallbackSrc}';">`
+      ? `<img src="${p.image}" alt="${safeTitleAttr} - Structural Design by The Skytech" title="${safeTitleAttr} — The Skytech Jaipur" loading="lazy" width="400" height="200" style="object-fit:cover; width:100%; height:100%;" decoding="async" onerror="this.onerror=null; this.src='${fallbackSrc}';">`
       : `<picture>
           <source srcset="${(p.image || '').replace('.jpg', '.webp')}" type="image/webp">
-          <img src="${p.image}" alt="${p.title} - Structural Design by The Skytech" loading="lazy" width="400" height="200" decoding="async" onerror="this.onerror=null; const p=this.closest('picture'); if(p){p.querySelectorAll('source').forEach(s=>s.remove());} this.src='${fallbackSrc}';">
+          <img src="${p.image}" alt="${safeTitleAttr} - Structural Design by The Skytech" title="${safeTitleAttr} — The Skytech Jaipur" loading="lazy" width="400" height="200" decoding="async" onerror="this.onerror=null; const p=this.closest('picture'); if(p){p.querySelectorAll('source').forEach(s=>s.remove());} this.src='${fallbackSrc}';">
         </picture>`;
 
     return `
