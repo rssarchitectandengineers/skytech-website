@@ -6,6 +6,16 @@
 import { initSiteCms } from './site-cms.js';
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Normalize direct /index.html hits to clean root "/" in address bar (preserves query & hash; keeps admin preview intact)
+  if (
+    window.location.protocol !== 'file:' &&
+    /\/index\.html$/i.test(window.location.pathname) &&
+    !window.location.search.includes('preview=') &&
+    typeof window.history?.replaceState === 'function'
+  ) {
+    const cleanRoot = (window.location.pathname.replace(/index\.html$/i, '') || '/') + window.location.search + window.location.hash;
+    window.history.replaceState(null, '', cleanRoot);
+  }
   initSiteCms();
   initStickyHeader();
   initMobileNav();
