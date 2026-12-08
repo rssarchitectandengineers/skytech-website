@@ -27,6 +27,7 @@ Allow: /privacy.html
 Allow: /terms.html
 Allow: /dpdp.html
 Allow: /sitemap.html
+Allow: /llms.txt
 
 # Allow essential styling, script, image, font, and document file types
 Allow: /assets/

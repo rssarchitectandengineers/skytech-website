@@ -14,7 +14,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
     phoneRaw: '917737243812',
     email: 'skytechjpr@gmail.com',
     whatsapp: '917737243812',
-    address: 'Near Metro Pillar 75, Mansarovar / Gopalpura Bypass, Jaipur, Rajasthan 302020',
+    address: 'Govindam Tower, Kalwar Road, Jhotwara, Jaipur, Rajasthan 302012',
     experienceYears: '15+',
     projectsCount: '50+',
     steelSavings: '7%–12%'

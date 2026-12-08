@@ -936,7 +936,7 @@ function renderProjects(projects) {
         <div class="project-specs-list">
           <div><strong>Area:</strong> ${p.area}</div>
           <div><strong>System:</strong> ${(p.system || '').split('with')[0]}</div>
-          <div style="color: #0284c7; font-weight: 700;">★ ${p.steelSavings}</div>
+          <div style="color: #0369a1; font-weight: 700;">★ ${p.steelSavings}</div>
         </div>
         <button type="button" class="btn-view-project" data-view-project="${p.id}">
           View Full Specifications →
@@ -1002,11 +1002,11 @@ function showProjectModalDetails(project) {
         </div>
         <div style="grid-column: span 2;">
           <span style="font-size: 0.72rem; text-transform: uppercase; color: #64748b; font-weight: 700;">Structural Framing System</span>
-          <p style="font-size: 0.95rem; font-weight: 700; color: #0284c7;">${project.system}</p>
+          <p style="font-size: 0.95rem; font-weight: 700; color: #0369a1;">${project.system}</p>
         </div>
         <div style="grid-column: span 2;">
           <span style="font-size: 0.72rem; text-transform: uppercase; color: #64748b; font-weight: 700;">Value Re-Engineering & Savings</span>
-          <p style="font-size: 0.95rem; font-weight: 700; color: #10b981;">✔ ${project.steelSavings}</p>
+          <p style="font-size: 0.95rem; font-weight: 700; color: #047857;">✔ ${project.steelSavings}</p>
         </div>
         <div style="grid-column: span 2;">
           <span style="font-size: 0.72rem; text-transform: uppercase; color: #64748b; font-weight: 700;">Indian Standard Codes Complied</span>
@@ -1239,7 +1239,7 @@ function showServiceModalDetails(service) {
       <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.75rem;">
         ${service.deliverables.map(d => `
           <li style="display: flex; align-items: flex-start; gap: 0.65rem; font-size: 0.88rem; color: #475569;">
-            <span style="color: #0284c7; font-weight: 800; margin-top: 2px;">✔</span>
+            <span style="color: #0369a1; font-weight: 800; margin-top: 2px;">✔</span>
             <span>${d}</span>
           </li>
         `).join('')}

@@ -94,9 +94,9 @@ function initAIAssistant() {
     typing.id = 'aiTypingBubble';
     typing.className = 'chat-bubble bot';
     typing.innerHTML = `<span style="display:inline-flex; gap: 4px; align-items:center;">
-      <span style="width:5px; height:5px; background:#0284c7; border-radius:50%; animation: pulseRing 1s infinite alternate;"></span>
-      <span style="width:5px; height:5px; background:#0284c7; border-radius:50%; animation: pulseRing 1s infinite alternate 0.2s;"></span>
-      <span style="width:5px; height:5px; background:#0284c7; border-radius:50%; animation: pulseRing 1s infinite alternate 0.4s;"></span>
+      <span style="width:5px; height:5px; background:#0369a1; border-radius:50%; animation: pulseRing 1s infinite alternate;"></span>
+      <span style="width:5px; height:5px; background:#0369a1; border-radius:50%; animation: pulseRing 1s infinite alternate 0.2s;"></span>
+      <span style="width:5px; height:5px; background:#0369a1; border-radius:50%; animation: pulseRing 1s infinite alternate 0.4s;"></span>
       <span style="font-size:0.75rem; color:#64748b; margin-left:4px;">Analyzing structural query...</span>
     </span>`;
     chatBody.appendChild(typing);
@@ -125,7 +125,7 @@ function generateAIResponse(query) {
         <li>Substantial savings of ₹8 to ₹25 per square foot.</li>
         <li>100% preservation of structural safety and municipal compliance.</li>
       </ul>
-      Would you like to send us your approved drawings for a free optimization assessment? Call <a href="tel:+917737243812" style="color:#0284c7; font-weight:700;">+91-7737243812</a> or connect via WhatsApp!
+      Would you like to send us your approved drawings for a free optimization assessment? Call <a href="tel:+917737243812" style="color:#0369a1; font-weight:700;">+91-7737243812</a> or connect via WhatsApp!
     `;
   }
 
@@ -156,7 +156,7 @@ function generateAIResponse(query) {
         <li><strong>Rebar Corrosion Mapping:</strong> Half-cell potential tests.</li>
         <li><strong>Formal Certificate:</strong> Endorsed by our licensed structural engineers.</li>
       </ul>
-      Call our Jaipur office at <a href="tel:+917737243812" style="color:#0284c7; font-weight:700;">+91-7737243812</a> to schedule a site inspection.
+      Call our Jaipur office at <a href="tel:+917737243812" style="color:#0369a1; font-weight:700;">+91-7737243812</a> to schedule a site inspection.
     `;
   }
 
@@ -205,16 +205,16 @@ function generateAIResponse(query) {
   if (q.includes('contact') || q.includes('phone') || q.includes('address') || q.includes('location') || q.includes('email') || q.includes('office') || q.includes('jaipur')) {
     return `
       <strong>The Skytech Structural Consultant - Contact Details:</strong><br>
-      📍 <strong>Head Office:</strong> Jaipur, Rajasthan, India<br>
-      📞 <strong>Phone:</strong> <a href="tel:+917737243812" style="color:#0284c7; font-weight:700;">+91-7737243812</a><br>
-      ✉️ <strong>Email:</strong> <a href="mailto:skytechjpr@gmail.com" style="color:#0284c7; font-weight:700;">skytechjpr@gmail.com</a><br>
-      💬 <strong>WhatsApp:</strong> <a href="https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20enquire%20about%20your%20structural%20consultancy%20services." target="_blank" rel="noopener noreferrer" style="color:#25d366; font-weight:700;">Chat Instantly on WhatsApp</a><br>
+      📍 <strong>Head Office:</strong> Govindam Tower, Kalwar Road, Jhotwara, Jaipur, Rajasthan 302012<br>
+      📞 <strong>Phone:</strong> <a href="tel:+917737243812" style="color:#0369a1; font-weight:700;">+91-7737243812</a><br>
+      ✉️ <strong>Email:</strong> <a href="mailto:skytechjpr@gmail.com" style="color:#0369a1; font-weight:700;">skytechjpr@gmail.com</a><br>
+      💬 <strong>WhatsApp:</strong> <a href="https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20enquire%20about%20your%20structural%20consultancy%20services." target="_blank" rel="noopener noreferrer" style="color:#047857; font-weight:700;">Chat Instantly on WhatsApp</a><br>
       ⏰ <strong>Office Hours:</strong> Mon - Sat: 9:00 AM - 7:30 PM
       <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
-        <a href="tel:+917737243812" class="quick-chip" style="background:#0284c7; color:#fff; text-decoration:none; text-align:center; padding: 6px 12px; font-weight:700; border-radius: 6px;">
+        <a href="tel:+917737243812" class="quick-chip" style="background:#0369a1; color:#fff; text-decoration:none; text-align:center; padding: 6px 12px; font-weight:700; border-radius: 6px;">
           📞 Call Now: +91-7737243812
         </a>
-        <a href="https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20enquire%20about%20your%20structural%20consultancy%20services." target="_blank" rel="noopener noreferrer" class="quick-chip" style="background:#25d366; color:#fff; text-decoration:none; text-align:center; padding: 6px 12px; font-weight:700; border-radius: 6px;">
+        <a href="https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20enquire%20about%20your%20structural%20consultancy%20services." target="_blank" rel="noopener noreferrer" class="quick-chip" style="background:#047857; color:#fff; text-decoration:none; text-align:center; padding: 6px 12px; font-weight:700; border-radius: 6px;">
           💬 Chat on WhatsApp
         </a>
         <button type="button" class="quick-chip" data-open-consultation style="background:#0b1523; color:#fff; text-align:center; padding: 6px 12px; font-weight:700; border-radius: 6px; border:none; cursor:pointer;">
@@ -230,13 +230,13 @@ function generateAIResponse(query) {
     We deliver structural design (RCC, Steel, PEB), building cost optimization (potential steel savings of 7%–12%, subject to project requirements), stability audits, retrofitting, PMC, and geotechnical solutions across India.<br><br>
     How can we assist your project today?
     <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
-      <button type="button" class="quick-chip" data-open-consultation style="background:#0284c7; color:#fff; text-align:center; padding: 6px 12px; font-weight:700; border-radius: 6px; border:none; cursor:pointer;">
+      <button type="button" class="quick-chip" data-open-consultation style="background:#0369a1; color:#fff; text-align:center; padding: 6px 12px; font-weight:700; border-radius: 6px; border:none; cursor:pointer;">
         📋 Request Free Consultation
       </button>
       <a href="tel:+917737243812" class="quick-chip" style="background:#0b1523; color:#fff; text-decoration:none; text-align:center; padding: 6px 12px; font-weight:700; border-radius: 6px;">
         📞 Call Engineer: +91-7737243812
       </a>
-      <a href="https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20enquire%20about%20your%20structural%20consultancy%20services." target="_blank" rel="noopener noreferrer" class="quick-chip" style="background:#25d366; color:#fff; text-decoration:none; text-align:center; padding: 6px 12px; font-weight:700; border-radius: 6px;">
+      <a href="https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20enquire%20about%20your%20structural%20consultancy%20services." target="_blank" rel="noopener noreferrer" class="quick-chip" style="background:#047857; color:#fff; text-decoration:none; text-align:center; padding: 6px 12px; font-weight:700; border-radius: 6px;">
         💬 Chat on WhatsApp
       </a>
     </div>

@@ -1,31 +1,41 @@
-# The Skytech - Structural Consultant & Value Engineering
-> Premier Structural Engineering, RCC Framed Structures, Industrial PEB, and Seismic Retrofitting Consultancy based in Jaipur, Rajasthan, India.
+# The Skytech Structural Consultant
 
-## About The Skytech
-The Skytech is a licensed structural consultancy practice headquartered on Tonk Road, Jaipur, Rajasthan (PIN: 302018). Led by Chartered Structural Engineers with 15+ years of North India geotechnical and structural design expertise, The Skytech specializes in delivering cost-optimized, earthquake-resistant structural blueprints compliant with Indian Standard codes (IS 456:2000, IS 1893:2016, IS 13920:2016, IS 800:2007, NBC 2016).
+> Leading Structural Engineering & Value Engineering Consultancy headquartered at Govindam Tower, Kalwar Road, Jhotwara, Jaipur, Rajasthan 302012, India. Over 15 years of engineering experience delivering IS-code compliant RCC, Structural Steel, Mild Steel (MS), Pre-Engineered Building (PEB), Geotechnical Soil Investigation, Non-Destructive Testing (NDT), Form 2 Structural Stability Certifications, and 3D Finite Element Method (FEM) steel optimization across Rajasthan and India.
 
-## Core Value Proposition
-- **7% to 12% Steel Tonnage Optimization:** Rigorous 3D finite element structural re-analysis (ETABS / STAAD.Pro) eliminating redundant rebar congestion while preserving safety margins well above municipal bylaws.
-- **Licensed & Chartered Credentials:** Full statutory compliance for municipal authority approvals (JDA, RIICO, Nagar Nigam, RERA).
-- **Zero-Rework BBS:** Precision Bar Bending Schedules for zero site wastage.
+- Website: https://theskytech.in/
+- Head Office: Govindam Tower, Kalwar Road, Jhotwara, Jaipur, Rajasthan 302012
+- Phone / WhatsApp: +91-7737243812
+- Email: skytechjpr@gmail.com
+- Sitemap: https://theskytech.in/sitemap.xml
+- Service Hubs: Sitapura Industrial Area, VKI Industrial Area, Mahindra World City, Neemrana, Bhiwadi, Chopanki, Khuskhera, Kishangarh, Ajmer, Sikar, Jodhpur, Udaipur, Kota, Bikaner, and Delhi NCR (Gurgaon / IMT Manesar).
 
-## Services Offered
-1. **Commercial & High-Rise RCC Design:** Double-basement diaphragm walls, shear wall cores, post-tensioned flat slabs, mixed-use retail towers.
-2. **Industrial PEB & Steel Sheds:** Clear-span portal frames (30m to 60m span), EOT crane runway girders (10T to 50T capacity), Zincalume standing seam systems.
-3. **Residential Villas & Apartments:** G+3 villas to G+14 high-rises with earthquake-resistant moment frames and optimized raft foundations.
-4. **Structural Safety Audits & NDT:** Ultrasonic Pulse Velocity (UPV), Rebound Hammer tests, structural stability certificates for banking, factories, and schools.
-5. **Seismic Retrofitting & Rehabilitation:** Jacketing of distressed columns, beam strengthening, carbon fiber wrapping (CFRP).
-6. **Third-Party Proof Checking:** Independent structural drawing peer reviews for developers and institutional clients.
+## Core Engineering Services
+- [All Structural Engineering Services](https://theskytech.in/services.html): Overview of RCC, MS, PEB, Geotechnical, NDT audits, Form 2 certifications, PMC, and 15+ city service hubs.
+- [RCC Structural Design](https://theskytech.in/rcc-structural-design.html): Reinforced Cement Concrete structural analysis and GFC drawings for high-rises, residential towers, commercial complexes, resorts, and institutional buildings (IS 456 & IS 13920).
+- [Building Cost Reduction & Drawing Audit](https://theskytech.in/building-cost-reduction.html): Independent second-opinion audit of approved drawings via 3D FEM stiffness-matrix analysis (ETABS, STAAD.Pro, SAFE) & SP 34 bar curtailment targeting potential steel savings of 7%–12% (project-specific, subject to load verification).
+- [PEB Structures Design](https://theskytech.in/peb-structures.html): Clear-span Pre-Engineered Buildings, industrial sheds, warehouses, and cold storages using IS 800 & MBMA standards with tapered built-up portals.
+- [Steel Structural Design](https://theskytech.in/steel-structural-design.html): Heavy structural steel frames, crane girders, industrial trestles, long-span trusses, and pipe racks.
+- [Mild Steel (MS) Structures](https://theskytech.in/ms-structures.html): Modular MS mezzanine extensions, industrial platforms, factory galleries, and structural canopies.
+- [Structural Stability Certificate](https://theskytech.in/structural-stability-certificate.html): Licensed Structural Engineer Form 2 inspection, stability reports, and statutory certificates for JDA, RIICO, Nagar Nigam, CBSE/University, fire/factory licensing, and bank clearances.
+- [Geotechnical Soil Testing & SBC Report](https://theskytech.in/soil-testing-report.html): Standard Penetration Tests (SPT), Safe Bearing Capacity (SBC) analysis, foundation recommendations, and water-table evaluations.
+- [Structural Audit & Rehabilitation](https://theskytech.in/structural-audit-rehabilitation.html): Non-Destructive Testing (Rebound Hammer, UPV, Covermeter, Core Cut), structural distress diagnostics, and carbon-fiber / micro-concrete retrofitting.
+- [Project Management Consultancy (PMC & QA/QC)](https://theskytech.in/pmc-quality-control.html): Site supervision, reinforcement checking, Bar Bending Schedule (BBS) verification, cube testing supervision, and execution quality audits.
 
-## Geographic Focus
-- Primary: Jaipur (Tonk Road, Sitapura Industrial Area, Mansarovar, Ajmer Road, Jagatpura, VKI Area, Kukas, Malviya Nagar).
-- Regional: Rajasthan (Jodhpur, Kota, Udaipur, Alwar, Bhiwadi, Neemrana), Delhi-NCR, Haryana.
-- National: Pan-India remote structural consultancy and drawing peer reviews.
+## Projects, Workflow & Contact
+- [Completed Structural Projects](https://theskytech.in/projects.html): Commercial complexes, RIICO heavy PEB sheds, luxury residential towers, villas, bridges, and institutional campuses across Jaipur and Rajasthan.
+- [Drawing to Execution Workflow](https://theskytech.in/drawing-to-execution.html): End-to-end engineering deliverables including Soil SBC vetting, 3D ETABS/STAAD models, GFC column/footing/slab drawings, BBS, and statutory stability sign-off.
+- [Contact The Skytech](https://theskytech.in/contact.html): Request a structural engineering proposal, second-opinion steel optimization audit, or site visit from our Jhotwara, Jaipur office.
+- [Company Engineering Portfolio PDF](https://theskytech.in/SkyTech-Structural-Consultancy-Portfolio.pdf): Downloadable overview of project credentials, capabilities, and technical deliverables.
 
-## Official Contact Details
-- **Official Website:** https://theskytech.in
-- **Phone / WhatsApp:** +91 7737243812
-- **Direct Email:** skytechjpr@gmail.com
-- **Principal Address:** Tonk Road, Jaipur, Rajasthan 302018, India
-- **Operating Hours:** Mon - Sat, 09:00 AM - 07:00 PM IST
+## Technical Knowledge Hub (Blog)
+- [Engineering Blog Index](https://theskytech.in/blog.html): Articles on IS seismic codes, PEB vs conventional steel economics, NDT audits, and rebar optimization.
+- [How Re-Engineering Approved Drawings Targets Potential Steel Savings of 7%–12%](https://theskytech.in/blog/re-engineering-approved-drawings-trims-steel-tonnage.html)
+- [Demystifying IS 1893:2016 Seismic Design Criteria for North India](https://theskytech.in/blog/demystifying-is-1893-seismic-design-north-india.html)
+- [PEB vs Conventional Structural Steel Cost Comparison for RIICO Industrial Plots](https://theskytech.in/blog/peb-vs-conventional-steel-cost-comparison.html)
+- [Structural Stability Audit & NDT Testing Guide for Old Buildings & Warehouses](https://theskytech.in/blog/structural-stability-audit-ndt-testing-guide.html)
 
+## Compliance & Policies
+- [Privacy Policy](https://theskytech.in/privacy.html)
+- [Terms of Service](https://theskytech.in/terms.html)
+- [DPDP Act Compliance Policy](https://theskytech.in/dpdp.html)
+- [HTML Sitemap](https://theskytech.in/sitemap.html)
