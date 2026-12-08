@@ -173,6 +173,32 @@ export function applySiteCmsConfig(config) {
         }
       });
     }
+
+    // Update all [data-cms-address] elements & JSON-LD PostalAddress when changed via Admin CMS
+    if (address && address.trim()) {
+      const cleanAddr = address.trim();
+      document.querySelectorAll('[data-cms-address]').forEach(el => {
+        el.textContent = cleanAddr;
+      });
+      document.querySelectorAll('script[type="application/ld+json"]').forEach(sc => {
+        try {
+          const parsed = JSON.parse(sc.textContent);
+          let modified = false;
+          const visit = (node) => {
+            if (!node || typeof node !== 'object') return;
+            if (node['@type'] === 'PostalAddress') {
+              const pinMatch = cleanAddr.match(/\b(\d{6})\b/);
+              if (pinMatch) node.postalCode = pinMatch[1];
+              node.streetAddress = cleanAddr.replace(/,?\s*Jaipur.*$/i, '').trim() || cleanAddr;
+              modified = true;
+            }
+            Object.values(node).forEach(visit);
+          };
+          visit(parsed);
+          if (modified) sc.textContent = JSON.stringify(parsed);
+        } catch (e) {}
+      });
+    }
   }
 
   // 3. Hydrate Hero Section
@@ -262,7 +288,14 @@ export function applySiteCmsConfig(config) {
  * Initializes Site CMS runtime on any page
  */
 export async function initSiteCms() {
-  // 1. Instant Cached Load from localStorage (Zero Latency)
+  // 1. Register Live Preview listener immediately (before async network calls)
+  window.addEventListener('message', (event) => {
+    if (event.data && event.data.type === 'SKYTECH_CMS_PREVIEW_UPDATE') {
+      applySiteCmsConfig(event.data.config);
+    }
+  });
+
+  // 2. Instant Cached Load from localStorage (Zero Latency)
   let activeConfig = null;
   try {
     const cached = localStorage.getItem('skytech_site_cms_config');
@@ -274,7 +307,7 @@ export async function initSiteCms() {
     console.warn('CMS localStorage notice:', e);
   }
 
-  // 2. Fetch Latest Cloud Configuration from Supabase Storage (Async Sync)
+  // 3. Fetch Latest Cloud Configuration from Supabase Storage (Async Sync)
   try {
     const res = await fetch(`${SUPABASE_STORAGE_CONFIG_URL}?v=${Date.now()}`);
     if (res.ok) {
@@ -288,12 +321,5 @@ export async function initSiteCms() {
     // If offline or network issue, fallback is already rendered
     console.log('Site CMS cloud load notice (using fallback):', err.message);
   }
-
-  // 3. Listen for Live Preview messages from the Admin Page Builder
-  window.addEventListener('message', (event) => {
-    if (event.data && event.data.type === 'SKYTECH_CMS_PREVIEW_UPDATE') {
-      applySiteCmsConfig(event.data.config);
-    }
-  });
 }
 

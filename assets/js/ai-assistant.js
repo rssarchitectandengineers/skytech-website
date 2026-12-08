@@ -203,9 +203,17 @@ function generateAIResponse(query) {
 
   // 7. Contact, Location, Pricing
   if (q.includes('contact') || q.includes('phone') || q.includes('address') || q.includes('location') || q.includes('email') || q.includes('office') || q.includes('jaipur')) {
+    let liveAddress = 'Govindam Tower, Kalwar Road, Jhotwara, Jaipur, Rajasthan 302012';
+    try {
+      const cmsRaw = localStorage.getItem('skytech_site_cms_config');
+      if (cmsRaw) {
+        const cmsObj = JSON.parse(cmsRaw);
+        if (cmsObj?.business?.address) liveAddress = cmsObj.business.address;
+      }
+    } catch (e) {}
     return `
       <strong>The Skytech Structural Consultant - Contact Details:</strong><br>
-      📍 <strong>Head Office:</strong> Govindam Tower, Kalwar Road, Jhotwara, Jaipur, Rajasthan 302012<br>
+      📍 <strong>Head Office:</strong> ${liveAddress}<br>
       📞 <strong>Phone:</strong> <a href="tel:+917737243812" style="color:#0369a1; font-weight:700;">+91-7737243812</a><br>
       ✉️ <strong>Email:</strong> <a href="mailto:skytechjpr@gmail.com" style="color:#0369a1; font-weight:700;">skytechjpr@gmail.com</a><br>
       💬 <strong>WhatsApp:</strong> <a href="https://wa.me/917737243812?text=Hello%20The%20Skytech%2C%20I%20would%20like%20to%20enquire%20about%20your%20structural%20consultancy%20services." target="_blank" rel="noopener noreferrer" style="color:#047857; font-weight:700;">Chat Instantly on WhatsApp</a><br>
