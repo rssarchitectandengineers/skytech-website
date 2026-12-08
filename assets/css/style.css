@@ -4827,17 +4827,22 @@ textarea:focus-visible {
 }
 
 .faq-card-body {
-  display: none;
-  padding: 0 1.5rem 1.35rem 1.5rem;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding: 0 1.5rem;
   color: var(--slate-600);
   font-size: 0.95rem;
   line-height: 1.65;
-  border-top: 1px solid #f1f5f9;
-  padding-top: 1rem;
+  border-top: 0 solid transparent;
+  transition: max-height 0.35s ease, opacity 0.25s ease, padding 0.25s ease;
 }
 
 .faq-card.active .faq-card-body {
-  display: block;
+  max-height: 2000px;
+  opacity: 1;
+  padding: 1rem 1.5rem 1.35rem 1.5rem;
+  border-top: 1px solid #f1f5f9;
 }
 
 @media (max-width: 768px) {
@@ -4858,8 +4863,12 @@ textarea:focus-visible {
   }
 
   .faq-card-body {
-    padding: 0 1.15rem 1.15rem 1.15rem;
+    padding: 0 1.15rem;
     font-size: 0.88rem;
+  }
+
+  .faq-card.active .faq-card-body {
+    padding: 0.85rem 1.15rem 1.15rem 1.15rem;
   }
 }
 

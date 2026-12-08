@@ -46,55 +46,104 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "The Skytech Structural Consultant",
-    "url": "https://theskytech.in/",
-    "image": "assets/images/skytech-logo.svg",
-    "description": "Leading structural engineering consultancy in Jaipur specializing in RCC design, structural steel, PEB structures, building cost reduction, and structural stability audits.",
-    "telephone": "+91-7737243812",
-    "email": "skytechjpr@gmail.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Jaipur",
-      "addressRegion": "Rajasthan",
-      "addressCountry": "IN"
-    },
-    "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 26.9124,
-      "longitude": 75.7873
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-      "opens": "09:00",
-      "closes": "19:30"
-    },
-    "priceRange": "$$",
-    "areaServed": [
-      "Jaipur", "Sitapura Industrial Area", "VKI Industrial Area", "Bhiwadi", "Neemrana", "Gurgaon", "Gurugram", "Jodhpur", "Udaipur", "Ajmer", "Kota", "Rajasthan", "North India"
-    ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5.0",
-      "reviewCount": "52"
-    },
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Structural Engineering Services",
-      "itemListElement": [
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "RCC Structural Design" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Steel Structural Design" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Building Cost Reduction (Approved Drawings)" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pre-Engineered Building (PEB) Design" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Structural Audit and Assessment" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Structural Stability Assessment" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Retrofitting and Structural Strengthening" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Project Management Consultancy (PMC)" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Quality Control" } },
-        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Soil Investigation or Geotechnical Consultancy" } }
-      ]
-    }
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "name": "The Skytech Structural Consultant",
+        "url": "https://theskytech.in/",
+        "image": "https://theskytech.in/assets/images/skytech-logo.svg",
+        "description": "Leading structural engineering consultancy in Jaipur specializing in RCC design, structural steel, PEB structures, building cost reduction, and structural stability audits.",
+        "telephone": "+91-7737243812",
+        "email": "skytechjpr@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jaipur",
+          "addressRegion": "Rajasthan",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 26.9124,
+          "longitude": 75.7873
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00",
+          "closes": "19:30"
+        },
+        "priceRange": "$$",
+        "areaServed": [
+          "Jaipur", "Rajasthan", "India", "Sitapura Industrial Area", "VKI Industrial Area", "Bhiwadi", "Neemrana", "Gurugram", "Jodhpur", "Udaipur", "Ajmer", "Kota", "North India"
+        ],
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "reviewCount": "52"
+        },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Structural Engineering Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "RCC Structural Design" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Steel Structural Design" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Building Cost Reduction (Approved Drawings)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Pre-Engineered Building (PEB) Design" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Structural Audit and Assessment" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Structural Stability Assessment" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Retrofitting and Structural Strengthening" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Project Management Consultancy (PMC)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Quality Control" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Soil Investigation or Geotechnical Consultancy" } }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What services does The Skytech offer as a structural engineering consultant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The Skytech delivers comprehensive structural engineering solutions across India, including RCC structural design, high-rise building analysis, pre-engineered steel buildings (PEB), geotechnical soil investigation, Non-Destructive Testing (NDT), building condition assessment, GFC working drawings, bar bending schedules (BBS), and formal Structural Stability Certificates for municipal and government approvals."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What makes The Skytech a trusted structural consultancy in Jaipur & across India?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With over 15 years of engineering excellence and 50+ completed landmark projects, our team of licensed design engineers strictly adheres to Indian Standard (BIS) codes (IS 456, IS 800, IS 1893:2016, and IS 13920). We use advanced 3D finite element simulation software (ETABS, STAAD.Pro, and SAFE) to ensure every project achieves optimal seismic resilience, structural stability, and buildability."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does value engineering achieve potential steel savings of 7%–12%?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Over-conservative design assumptions frequently inflate steel reinforcement tonnage without adding safety. Our value engineering proof-checks existing drawings through rigorous 3D finite element re-distribution, standardized bar-cutting lengths, and ductile shear wall optimization. Achieve potential steel savings of 7%–12%, depending on project-specific design, loading conditions, structural requirements, and engineering verification, while maintaining 100% compliance with IS code safety margins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you provide Structural Stability Certificates for building approvals & loans?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. As chartered and licensed structural engineers, we perform structural safety evaluations and issue certified Structural Stability Certificates legally recognized by Municipal Corporations (JDA, Nagar Nigam, RIICO), factory inspectorates, fire safety departments, commercial bank valuation, and educational boards across Rajasthan and India."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you conduct NDT and structural audits for existing distressed buildings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We conduct non-destructive testing including rebound hammer tests, ultrasonic pulse velocity (UPV), rebar covermeter scanning, carbonation depth testing, and concrete core testing. We diagnose distress patterns (cracks, deflection, settlement, corrosion) and provide precise retrofitting, column jacketing, and structural strengthening recommendations."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -138,22 +187,22 @@
 
             <!-- Social Media Icons (YouTube, Facebook, Instagram, WhatsApp, Call) -->
       <div class="top-bar-right">
-        <a href="https://www.youtube.com/@TheSkytechConsultant" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="YouTube" aria-label="YouTube">
+        <a href="https://www.youtube.com/@TheSkytechConsultant" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="YouTube" aria-label="The Skytech YouTube">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33zM9.75 15.02V8.48l5.75 3.27-5.75 3.27z"/>
           </svg>
         </a>
-        <a href="https://www.facebook.com/profile.php?id=61596125471450" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="Facebook" aria-label="Facebook">
+        <a href="https://www.facebook.com/profile.php?id=61596125471450" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="Facebook" aria-label="The Skytech Facebook">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
         </a>
-        <a href="https://www.instagram.com/theskytechjpr/" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="Instagram" aria-label="Instagram">
+        <a href="https://www.instagram.com/theskytechjpr/" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="Instagram" aria-label="The Skytech Instagram">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
           </svg>
         </a>
-        <a href="https://wa.me/917737243812" target="_blank" rel="noopener noreferrer" class="social-circle-link top-wa-circle" title="WhatsApp" aria-label="WhatsApp">
+        <a href="https://wa.me/917737243812" target="_blank" rel="noopener noreferrer" class="social-circle-link top-wa-circle" title="WhatsApp" aria-label="The Skytech WhatsApp">
           <svg viewBox="0 0 24 24" fill="currentColor">
             <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.07c-.24.67-1.4 1.24-1.92 1.28-.48.04-1.07.06-3.48-.94-2.88-1.2-4.75-4.14-4.89-4.33-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.19.01.44-.07.69.52.25.6.86 2.1.94 2.25.07.16.12.35.02.55-.1.2-.15.32-.3.5-.15.17-.32.39-.46.52-.15.15-.31.31-.13.62.17.3 1.09 1.79 2.34 2.91 1.61 1.43 2.97 1.87 3.39 2.08.42.2.66.18.91-.11.25-.28 1.07-1.25 1.36-1.68.29-.42.57-.35.96-.21.39.14 2.47 1.17 2.89 1.38.42.21.7.31.81.49.1.18.1.96-.14 1.63z"/>
           </svg>
@@ -1383,16 +1432,16 @@
 
           <!-- Social Icons (Matching exact sequence: YouTube -> Facebook -> Instagram -> WhatsApp) -->
           <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem;">
-            <a href="https://www.youtube.com/@TheSkytechConsultant" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="YouTube" aria-label="YouTube">
+            <a href="https://www.youtube.com/@TheSkytechConsultant" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="YouTube" aria-label="The Skytech YouTube">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33zM9.75 15.02V8.48l5.75 3.27-5.75 3.27z"/></svg>
             </a>
-            <a href="https://www.facebook.com/profile.php?id=61596125471450" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="Facebook" aria-label="Facebook">
+            <a href="https://www.facebook.com/profile.php?id=61596125471450" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="Facebook" aria-label="The Skytech Facebook">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </a>
-            <a href="https://www.instagram.com/theskytechjpr/" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="Instagram" aria-label="Instagram">
+            <a href="https://www.instagram.com/theskytechjpr/" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="Instagram" aria-label="The Skytech Instagram">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
             </a>
-            <a href="https://wa.me/917737243812" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="WhatsApp" aria-label="WhatsApp">
+            <a href="https://wa.me/917737243812" target="_blank" rel="noopener noreferrer" class="social-circle-link" title="WhatsApp" aria-label="The Skytech WhatsApp">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.79 14.07c-.24.67-1.4 1.24-1.92 1.28-.48.04-1.07.06-3.48-.94-2.88-1.2-4.75-4.14-4.89-4.33-.14-.19-1.18-1.57-1.18-2.99 0-1.42.74-2.12 1.01-2.41.27-.29.59-.36.79-.36.2 0 .4 0 .57.01.19.01.44-.07.69.52.25.6.86 2.1.94 2.25.07.16.12.35.02.55-.1.2-.15.32-.3.5-.15.17-.32.39-.46.52-.15.15-.31.31-.13.62.17.3 1.09 1.79 2.34 2.91 1.61 1.43 2.97 1.87 3.39 2.08.42.2.66.18.91-.11.25-.28 1.07-1.25 1.36-1.68.29-.42.57-.35.96-.21.39.14 2.47 1.17 2.89 1.38.42.21.7.31.81.49.1.18.1.96-.14 1.63z"/></svg>
             </a>
           </div>
@@ -1517,7 +1566,7 @@
           </picture>
           <div class="media-overlay-content">
             <h2 id="popupModalTitle" class="popup-modal-title" style="margin: 0 0 0.5rem 0; font-size: 1rem; font-weight: 800; line-height: 1.3; color: #ffffff;">Get Expert Structural Engineering Consultation</h2>
-            <p>Tell us about your project and connect with the The Skytech engineering team in Jaipur.</p>
+            <p>Tell us about your project and connect with The Skytech engineering team in Jaipur.</p>
           </div>
         </div>
 

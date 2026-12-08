@@ -365,7 +365,7 @@ function initConsultationPopup() {
   const closeBtns = popupModal.querySelectorAll('.close-modal-btn');
 
   // Non-intrusive trigger: never block on initial page load.
-  // Open once per session after 28s idle OR meaningful scroll engagement (55%+) / exit intent (after >= 8s on page).
+  // Open once per session after 20s delay OR 50% scroll depth engagement (after >= 8s on page).
   const isBlogReader = window.location.pathname.includes('blog-post.html');
   let autoPopupDone = Boolean(sessionStorage.getItem('skytech_consultation_dismissed'));
   const loadedAt = Date.now();
@@ -392,9 +392,8 @@ function initConsultationPopup() {
   };
 
   const onScrollEngage = () => {
-    const isMobileViewport = window.innerWidth <= 991;
-    const minWait = isMobileViewport ? 6000 : 8000;
-    const minScrollRatio = isMobileViewport ? 0.35 : 0.50;
+    const minWait = 8000;
+    const minScrollRatio = 0.50;
     if (autoPopupDone || (Date.now() - loadedAt) < minWait) return;
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     if ((window.scrollY / maxScroll) >= minScrollRatio) {
@@ -410,7 +409,7 @@ function initConsultationPopup() {
   };
 
   if (!autoPopupDone && !isBlogReader) {
-    delayTimer = setTimeout(triggerNonIntrusivePopup, 25000);
+    delayTimer = setTimeout(triggerNonIntrusivePopup, 20000);
     window.addEventListener('scroll', onScrollEngage, { passive: true });
     document.addEventListener('mouseleave', onExitIntent);
   }
