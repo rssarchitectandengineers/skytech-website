@@ -19,6 +19,13 @@ export const DEFAULT_SITE_CMS_CONFIG = {
     projectsCount: '50+',
     steelSavings: '7%–12%'
   },
+  socialIcons: {
+    youtube: true,
+    facebook: true,
+    instagram: true,
+    whatsapp: true,
+    floatingWhatsapp: true
+  },
   announcement: {
     enabled: false,
     text: '⚡ Free Structural Drawing Vetting & Steel Optimization Audit for Jaipur Projects',
@@ -200,6 +207,37 @@ export function applySiteCmsConfig(config) {
       });
     }
   }
+
+  // 2b. Toggle Social Media Icons (Header Top Bar, Footer & Floating WhatsApp)
+  const socialCfg = Object.assign({}, DEFAULT_SITE_CMS_CONFIG.socialIcons, config.socialIcons || {});
+  const toggleSocialMatches = (selector, visible) => {
+    document.querySelectorAll(selector).forEach(el => {
+      el.style.display = visible === false ? 'none' : '';
+    });
+  };
+  toggleSocialMatches('a.social-circle-link[aria-label="YouTube"], a.social-circle-link[title="YouTube"], a.social-circle-link[href*="youtube.com"]', socialCfg.youtube);
+  toggleSocialMatches('a.social-circle-link[aria-label="Facebook"], a.social-circle-link[title="Facebook"], a.social-circle-link[href*="facebook.com"]', socialCfg.facebook);
+  toggleSocialMatches('a.social-circle-link[aria-label="Instagram"], a.social-circle-link[title="Instagram"], a.social-circle-link[href*="instagram.com"]', socialCfg.instagram);
+  toggleSocialMatches('a.social-circle-link.top-wa-circle, a.social-circle-link[aria-label="WhatsApp"], a.social-circle-link[title="WhatsApp"]', socialCfg.whatsapp);
+  toggleSocialMatches('.floating-whatsapp', socialCfg.floatingWhatsapp);
+
+  // Hide empty wrapper rows when all child icons are hidden (keeps header/footer tidy on Mobile & Desktop)
+  document.querySelectorAll('.top-bar-right').forEach(container => {
+    const icons = Array.from(container.querySelectorAll('.social-circle-link'));
+    if (icons.length > 0) {
+      const anyVisible = icons.some(el => el.style.display !== 'none');
+      container.style.display = anyVisible ? '' : 'none';
+    }
+  });
+  document.querySelectorAll('footer').forEach(footer => {
+    const sampleLink = footer.querySelector('.social-circle-link');
+    if (sampleLink && sampleLink.parentElement) {
+      const wrap = sampleLink.parentElement;
+      const icons = Array.from(wrap.querySelectorAll('.social-circle-link'));
+      const anyVisible = icons.some(el => el.style.display !== 'none');
+      wrap.style.display = anyVisible ? 'flex' : 'none';
+    }
+  });
 
   // 3. Hydrate Hero Section
   if (config.hero) {

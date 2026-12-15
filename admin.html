@@ -871,6 +871,9 @@
             <button type="button" class="builder-subtab-btn" onclick="switchBuilderSubtab('subtabBusiness', this)">
               📞 Contact &amp; Info
             </button>
+            <button type="button" class="builder-subtab-btn" onclick="switchBuilderSubtab('subtabSocial', this)">
+              🌐 Social Icons
+            </button>
             <button type="button" class="builder-subtab-btn" onclick="switchBuilderSubtab('subtabNotice', this)">
               📢 Announcement
             </button>
@@ -942,6 +945,63 @@
             <div class="form-group">
               <label class="form-label">Office Address</label>
               <textarea id="cmsBusAddress" class="form-textarea" rows="2" oninput="updateCmsFromInputs()"></textarea>
+            </div>
+          </div>
+
+          <!-- Subtab 4b: Social Icons Visibility Control -->
+          <div id="subtabSocial" class="builder-subtab-pane" style="display: none;">
+            <div style="font-size: 0.82rem; color: var(--slate-400); margin-bottom: 0.85rem; line-height: 1.5;">
+              Show or hide YouTube, Facebook, Instagram, and WhatsApp icons across the website header top-bar &amp; footer, plus the bottom-right floating WhatsApp button.
+            </div>
+            <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 1rem;">
+              <button type="button" class="btn-lead" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3);" onclick="setAllHeaderSocialIcons(true)">
+                👁️ Show All 4 Header/Footer Icons
+              </button>
+              <button type="button" class="btn-lead" style="background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(248, 113, 113, 0.3);" onclick="setAllHeaderSocialIcons(false)">
+                🚫 Hide All 4 Header/Footer Icons
+              </button>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+              <label for="cmsSocialYoutube" style="display: flex; align-items: center; justify-content: space-between; background: var(--navy-950); border: 1px solid var(--navy-800); border-radius: 8px; padding: 0.75rem 0.9rem; cursor: pointer;">
+                <span style="display: flex; align-items: center; gap: 0.65rem; font-size: 0.86rem; font-weight: 600; color: #f8fafc;">
+                  <input type="checkbox" id="cmsSocialYoutube" style="width: 18px; height: 18px; accent-color: #0284c7;" onchange="updateCmsFromInputs()">
+                  <span>▶️ YouTube Icon (Header &amp; Footer)</span>
+                </span>
+                <span id="badgeSocialYoutube" style="font-size: 0.72rem; font-weight: 700; color: #10b981;">🟢 Visible</span>
+              </label>
+
+              <label for="cmsSocialFacebook" style="display: flex; align-items: center; justify-content: space-between; background: var(--navy-950); border: 1px solid var(--navy-800); border-radius: 8px; padding: 0.75rem 0.9rem; cursor: pointer;">
+                <span style="display: flex; align-items: center; gap: 0.65rem; font-size: 0.86rem; font-weight: 600; color: #f8fafc;">
+                  <input type="checkbox" id="cmsSocialFacebook" style="width: 18px; height: 18px; accent-color: #0284c7;" onchange="updateCmsFromInputs()">
+                  <span>📘 Facebook Icon (Header &amp; Footer)</span>
+                </span>
+                <span id="badgeSocialFacebook" style="font-size: 0.72rem; font-weight: 700; color: #10b981;">🟢 Visible</span>
+              </label>
+
+              <label for="cmsSocialInstagram" style="display: flex; align-items: center; justify-content: space-between; background: var(--navy-950); border: 1px solid var(--navy-800); border-radius: 8px; padding: 0.75rem 0.9rem; cursor: pointer;">
+                <span style="display: flex; align-items: center; gap: 0.65rem; font-size: 0.86rem; font-weight: 600; color: #f8fafc;">
+                  <input type="checkbox" id="cmsSocialInstagram" style="width: 18px; height: 18px; accent-color: #0284c7;" onchange="updateCmsFromInputs()">
+                  <span>📸 Instagram Icon (Header &amp; Footer)</span>
+                </span>
+                <span id="badgeSocialInstagram" style="font-size: 0.72rem; font-weight: 700; color: #10b981;">🟢 Visible</span>
+              </label>
+
+              <label for="cmsSocialWhatsapp" style="display: flex; align-items: center; justify-content: space-between; background: var(--navy-950); border: 1px solid var(--navy-800); border-radius: 8px; padding: 0.75rem 0.9rem; cursor: pointer;">
+                <span style="display: flex; align-items: center; gap: 0.65rem; font-size: 0.86rem; font-weight: 600; color: #f8fafc;">
+                  <input type="checkbox" id="cmsSocialWhatsapp" style="width: 18px; height: 18px; accent-color: #0284c7;" onchange="updateCmsFromInputs()">
+                  <span>💬 WhatsApp Icon (Header &amp; Footer Bar)</span>
+                </span>
+                <span id="badgeSocialWhatsapp" style="font-size: 0.72rem; font-weight: 700; color: #10b981;">🟢 Visible</span>
+              </label>
+
+              <label for="cmsSocialFloatWa" style="display: flex; align-items: center; justify-content: space-between; background: var(--navy-950); border: 1px solid var(--navy-800); border-radius: 8px; padding: 0.75rem 0.9rem; cursor: pointer; margin-top: 0.35rem;">
+                <span style="display: flex; align-items: center; gap: 0.65rem; font-size: 0.86rem; font-weight: 600; color: #f8fafc;">
+                  <input type="checkbox" id="cmsSocialFloatWa" style="width: 18px; height: 18px; accent-color: #0284c7;" onchange="updateCmsFromInputs()">
+                  <span>🟢 Floating WhatsApp Button (Bottom-Right)</span>
+                </span>
+                <span id="badgeSocialFloatWa" style="font-size: 0.72rem; font-weight: 700; color: #10b981;">🟢 Visible</span>
+              </label>
             </div>
           </div>
 
@@ -1953,6 +2013,13 @@
         projectsCount: '50+',
         steelSavings: '7%–12%'
       },
+      socialIcons: {
+        youtube: true,
+        facebook: true,
+        instagram: true,
+        whatsapp: true,
+        floatingWhatsapp: true
+      },
       announcement: {
         enabled: false,
         text: '⚡ Free Structural Drawing Vetting & Steel Optimization Audit for Jaipur Projects',
@@ -2031,6 +2098,8 @@
         console.warn('Builder load notice:', e);
       }
 
+      builderConfig.socialIcons = Object.assign({}, DEFAULT_BUILDER_CONFIG.socialIcons, builderConfig.socialIcons || {});
+
       // 2. Populate input fields
       populateCmsInputs();
 
@@ -2065,6 +2134,15 @@
         document.getElementById('cmsBusEmail').value = builderConfig.business.email || '';
         document.getElementById('cmsBusAddress').value = builderConfig.business.address || '';
       }
+
+      // Social Icons Visibility
+      const soc = Object.assign({}, DEFAULT_BUILDER_CONFIG.socialIcons, builderConfig.socialIcons || {});
+      document.getElementById('cmsSocialYoutube').checked = soc.youtube !== false;
+      document.getElementById('cmsSocialFacebook').checked = soc.facebook !== false;
+      document.getElementById('cmsSocialInstagram').checked = soc.instagram !== false;
+      document.getElementById('cmsSocialWhatsapp').checked = soc.whatsapp !== false;
+      document.getElementById('cmsSocialFloatWa').checked = soc.floatingWhatsapp !== false;
+      updateSocialToggleBadges();
 
       // Announcement
       if (builderConfig.announcement) {
@@ -2311,6 +2389,16 @@
       builderConfig.business.email = document.getElementById('cmsBusEmail').value.trim();
       builderConfig.business.address = document.getElementById('cmsBusAddress').value.trim();
 
+      // Social Icons Visibility
+      builderConfig.socialIcons = {
+        youtube: document.getElementById('cmsSocialYoutube').checked,
+        facebook: document.getElementById('cmsSocialFacebook').checked,
+        instagram: document.getElementById('cmsSocialInstagram').checked,
+        whatsapp: document.getElementById('cmsSocialWhatsapp').checked,
+        floatingWhatsapp: document.getElementById('cmsSocialFloatWa').checked
+      };
+      updateSocialToggleBadges();
+
       // Announcement
       builderConfig.announcement.enabled = document.getElementById('cmsNoticeEnabled').checked;
       builderConfig.announcement.text = document.getElementById('cmsNoticeText').value.trim();
@@ -2326,6 +2414,32 @@
       updateSeoUiCounters();
 
       broadcastCmsPreview();
+    }
+
+    function updateSocialToggleBadges() {
+      const pairs = [
+        ['cmsSocialYoutube', 'badgeSocialYoutube'],
+        ['cmsSocialFacebook', 'badgeSocialFacebook'],
+        ['cmsSocialInstagram', 'badgeSocialInstagram'],
+        ['cmsSocialWhatsapp', 'badgeSocialWhatsapp'],
+        ['cmsSocialFloatWa', 'badgeSocialFloatWa']
+      ];
+      pairs.forEach(([inputId, badgeId]) => {
+        const inp = document.getElementById(inputId);
+        const badge = document.getElementById(badgeId);
+        if (!inp || !badge) return;
+        const on = inp.checked;
+        badge.innerText = on ? '🟢 Visible' : '🚫 Hidden';
+        badge.style.color = on ? '#10b981' : '#ef4444';
+      });
+    }
+
+    function setAllHeaderSocialIcons(visible) {
+      ['cmsSocialYoutube', 'cmsSocialFacebook', 'cmsSocialInstagram', 'cmsSocialWhatsapp'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.checked = !!visible;
+      });
+      updateCmsFromInputs();
     }
 
     // Broadcast update to Preview Iframe
