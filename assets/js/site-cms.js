@@ -16,7 +16,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
     whatsapp: '917737243812',
     address: 'Govindam Tower, Kalwar Road, Jhotwara, Jaipur, Rajasthan 302012',
     experienceYears: '15+',
-    projectsCount: '50+',
+    projectsCount: '500+',
     steelSavings: '7%–12%'
   },
   socialIcons: {
@@ -65,7 +65,7 @@ export const DEFAULT_SITE_CMS_CONFIG = {
   },
   stats: [
     { id: 'stat-exp', number: '15+', label: 'Years Experience' },
-    { id: 'stat-projects', number: '50+', label: 'Projects Completed' },
+    { id: 'stat-projects', number: '500+', label: 'Projects Completed' },
     { id: 'stat-savings', number: '7%–12%', label: 'Potential Steel Savings' },
     { id: 'stat-compliance', number: '100%', label: 'IS Code Compliance' }
   ],
