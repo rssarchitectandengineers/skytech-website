@@ -187,6 +187,12 @@ export function applySiteCmsConfig(config) {
       document.querySelectorAll('[data-cms-address]').forEach(el => {
         el.textContent = cleanAddr;
       });
+      document.querySelectorAll('.map-container-frame iframe').forEach(frame => {
+        const expected = 'https://maps.google.com/maps?q=' + encodeURIComponent(cleanAddr) + '&t=&z=15&ie=UTF8&iwloc=&output=embed';
+        if (frame.getAttribute('src') !== expected) {
+          frame.setAttribute('src', expected);
+        }
+      });
       document.querySelectorAll('script[type="application/ld+json"]').forEach(sc => {
         try {
           const parsed = JSON.parse(sc.textContent);
